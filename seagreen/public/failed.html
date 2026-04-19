@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Unsuccessful · Seagreens BCF 2026</title>
+  <link rel="icon" type="image/png" href="/assets/img/transparent-bcf-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    :root {
+      --forest: #194c2a; --teal: #26625f; --sage: #48b24e;
+      --cream: #faf7e8; --amber: #ee7437; --white: #fff;
+      --charcoal: #1a2a1a; --muted: #647177;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(116,223,238,0.18), transparent 38%),
+        radial-gradient(circle at 90% 20%, rgba(238,116,55,0.12), transparent 42%),
+        var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2 { font-family: 'Playfair Display', serif; }
+
+    header {
+      background: rgba(25,76,42,0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header img { height: 32px; }
+    header span { font-family: 'Josefin Sans', sans-serif; color: rgba(255,255,255,0.85); font-size: 0.9rem; letter-spacing: 0.1em; }
+
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(25,76,42,0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 70px rgba(25,76,42,0.15);
+      text-align: center;
+    }
+    .fail-icon { width: 80px; height: 80px; border-radius: 50%; background: #fff5f5; border: 3px solid #fed7d7; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 2.2rem; }
+    h1 { font-size: 2rem; color: var(--charcoal); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
+
+    .ref-display { background: rgba(25,76,42,0.05); border-radius: 10px; padding: 14px 20px; display: inline-block; font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--forest); margin-bottom: 32px; }
+
+    .reasons { text-align: left; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px 20px; margin-bottom: 28px; }
+    .reasons p { font-size: 0.85rem; font-weight: 600; color: #92400e; margin-bottom: 10px; }
+    .reasons ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .reasons li { font-size: 0.83rem; color: #78350f; padding-left: 16px; position: relative; }
+    .reasons li::before { content: '•'; position: absolute; left: 0; color: #d97706; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; border-radius: 50px; font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; cursor: pointer; border: 2px solid transparent; transition: all 0.22s; text-transform: uppercase; text-decoration: none; }
+    .btn-primary { background: var(--amber); color: var(--white); border-color: var(--amber); }
+    .btn-primary:hover { background: #d4612a; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(238,116,55,0.35); }
+    .btn-outline { background: transparent; color: var(--forest); border-color: var(--forest); }
+    .btn-outline:hover { background: var(--forest); color: var(--white); transform: translateY(-2px); }
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    footer { background: var(--forest); text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+    @media (max-width: 640px) {
+      header { padding: 14px 16px; gap: 10px; }
+      header span { font-size: 0.78rem; letter-spacing: 0.06em; }
+      main { padding: 28px 14px; }
+      .card { padding: 30px 20px; }
+      .btn { width: 100%; }
+      .btn-row { flex-direction: column; }
+      .ref-display { width: 100%; text-align: center; word-break: break-word; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/assets/img/transparent-bcf-logo.webp" alt="Bukidnon Coffee Festival Logo" onerror="this.style.display='none'" />
+    <span>Bukidnon Coffee Festival 2026</span>
+  </header>
+  <main>
+    <div class="card">
+      <div class="fail-icon">✗</div>
+      <h1>Payment Unsuccessful</h1>
+      <p class="subtitle">Don't worry — your slot reservation is still held for a limited time. Try again to secure your booking.</p>
+
+      <div id="ref-section"></div>
+
+      <div class="reasons">
+        <p>This may happen due to:</p>
+        <ul>
+          <li>Insufficient balance or card funds</li>
+          <li>Payment session expired (30 minutes)</li>
+          <li>Declined by your bank or e-wallet</li>
+          <li>Network interruption during payment</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <a href="#" class="btn btn-primary" id="retry-btn" style="display:none">↩ Retry Payment</a>
+        <a href="/" class="btn btn-outline">Browse Other Events</a>
+      </div>
+    </div>
+  </main>
+  <footer>© 2026 Seagreens · Bukidnon Coffee Festival</footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const ref    = params.get('ref');
+
+    if (ref) {
+      const refEl = document.createElement('div');
+      refEl.className = 'ref-display';
+      refEl.textContent = 'Booking Ref: ' + ref;
+      document.getElementById('ref-section').appendChild(refEl);
+
+      fetch('/api/bookings/' + ref)
+        .then(r => r.json())
+        .then(data => {
+          if (data.booking?.xendit_payment_url) {
+            const btn = document.getElementById('retry-btn');
+            btn.href = data.booking.xendit_payment_url;
+            btn.style.display = 'inline-flex';
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>

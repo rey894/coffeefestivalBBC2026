@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bukidnon Coffee Competition</title>
+  <link rel="icon" type="image/png" href="/register/assets/img/transparent-bcf-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Non-blocking font load to avoid render-blocking -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <!-- Critical resource preloads -->
+  <link rel="preload" as="image" href="/register/assets/img/herosectionbackground.webp" type="image/webp" />
+  <link rel="preload" as="image" href="/register/assets/img/transparent-bcf-logo.webp" type="image/webp" />
+  <!-- Remix Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" />
+  <style>
+    /* ── Design tokens ─────────────────────────────── */
+    :root {
+      --forest:  #194c2a;
+      --teal:    #26625f;
+      --sage:    #48b24e;
+      --mint:    #8adfa2;
+      --sky:     #74dfee;
+      --cream:   #faf7e8;
+      --amber:   #ee7437;
+      --white:   #ffffff;
+      --charcoal:#1a2a1a;
+      --muted:   #647177;
+      --card-bg: #ffffff;
+      --radius:  16px;
+      --shadow:  0 4px 32px rgba(25,76,42,0.10);
+      --shadow-md: 0 8px 48px rgba(25,76,42,0.15);
+    }
+
+    /* ── Reset ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        url('/assets/img/seagreens-bcf.svg') no-repeat right -120px top -80px / 460px,
+        url('/assets/img/bcf-main.svg') no-repeat left -90px bottom -110px / 420px;
+      opacity: 0.08;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Typography ────────────────────────────────── */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    .label { font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; }
+
+    /* ── Utilities ─────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .logo-img { width: auto; object-fit: contain; background: transparent; }
+    .logo-nav { height: 40px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28)); }
+    .logo-hero { height: 96px; filter: none; }
+    .logo-footer { height: 48px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2)); }
+
+    /* ── Buttons ───────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 50px; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.22s ease; text-transform: uppercase;
+    }
+    .btn-primary   { background: var(--amber); color: var(--white); border-color: var(--amber); }
+    .btn-primary:hover { background: #d4612a; border-color: #d4612a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(238,116,55,0.35); }
+    .btn-outline   { background: transparent; color: var(--forest); border-color: var(--forest); }
+    .btn-outline:hover { background: var(--forest); color: var(--white); }
+    .btn-ghost     { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.5); }
+    .btn-ghost:hover   { background: rgba(255,255,255,0.12); border-color: var(--white); }
+    .btn:disabled  { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+    .btn-sm { padding: 10px 20px; font-size: 0.8rem; }
+
+    /* ── Badges ────────────────────────────────────── */
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 50px;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .badge-competition { background: rgba(116,223,238,0.18); color: #1a6a7a; border: 1px solid rgba(116,223,238,0.5); }
+    .badge-workshop    { background: rgba(238,116,55,0.12);  color: #a04010; border: 1px solid rgba(238,116,55,0.4); }
+    .badge-bundle      { background: rgba(245,158,11,0.15); color: #92400e; border: 1px solid rgba(245,158,11,0.45); }
+    .badge-day         { background: var(--forest); color: var(--white); }
+
+    /* ── NAV ───────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 0; transition: all 0.3s ease;
+    }
+    #nav.scrolled {
+      background: rgba(25,76,42,0.96); backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2); padding: 10px 0;
+    }
+    #nav .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { height: 40px; display: flex; align-items: center; gap: 12px; }
+    .nav-logo img { height: 36px; transition: opacity 0.22s ease, transform 0.22s ease; }
+    .nav-logo-text { color: var(--forest); font-family: 'Josefin Sans', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.1em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--forest); font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+    #nav .btn-ghost { color: var(--forest); border-color: rgba(25,76,42,0.45); background: rgba(255,255,255,0.28); }
+    #nav .btn-ghost:hover { background: rgba(255,255,255,0.5); color: var(--forest); border-color: var(--forest); }
+    #nav.scrolled .nav-logo-text { color: var(--white); }
+    #nav.scrolled .nav-links a { color: rgba(255,255,255,0.9); }
+    #nav.scrolled .nav-links a:hover { color: var(--mint); }
+    #nav.scrolled .btn-ghost { color: var(--white); border-color: rgba(255,255,255,0.55); background: transparent; }
+    #nav.scrolled .btn-ghost:hover { background: rgba(255,255,255,0.16); color: var(--white); border-color: var(--white); }
+    .nav-cta { margin-left: 16px; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ──────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex; align-items: center;
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.24) 48%, rgba(25,76,42,0.72) 76%, rgba(26,79,92,0.82) 100%),
+        url('/register/assets/img/herosectionbackground.jpg');
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.24) 48%, rgba(25,76,42,0.72) 76%, rgba(26,79,92,0.82) 100%),
+        url('/register/assets/img/herosectionbackground.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative; overflow: hidden; padding: 120px 0 80px;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(72,178,78,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(116,223,238,0.10) 0%, transparent 45%);
+    }
+    /* Floating leaf shapes */
+    .hero-decor {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(138,223,162,0.06) 0%, transparent 70%);
+      top: -200px; right: -100px; pointer-events: none;
+    }
+    .hero-decor-2 {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(116,223,238,0.08) 0%, transparent 70%);
+      bottom: -100px; left: -100px; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 720px; width: 100%;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .hero-eyebrow span { color: var(--mint); }
+    .hero-eyebrow-line { width: 40px; height: 2px; background: var(--mint); border-radius: 2px; }
+    .hero-logo { height: 132px; margin-bottom: 22px; }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.8rem); color: var(--forest);
+      font-weight: 700; margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-family: 'Josefin Sans', sans-serif; font-size: 1.1rem; letter-spacing: 0.3em;
+      color: #6b3a24; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-dates {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px; padding: 8px 20px; color: var(--white);
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.12em;
+      margin-bottom: 28px;
+    }
+    .hero-desc {
+      color: rgba(255,255,255,0.78); font-size: 1.05rem; max-width: 580px;
+      margin-bottom: 40px; line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; font-family: 'Josefin Sans', sans-serif;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll span { font-size: 1.2rem; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTION HEADERS ───────────────────────────── */
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-eyebrow {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--sage); margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .section-eyebrow::before, .section-eyebrow::after {
+      content: ''; width: 30px; height: 1px; background: var(--sage);
+    }
+    .section-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--forest); }
+    .section-desc { color: var(--muted); max-width: 560px; margin: 16px auto 0; font-size: 1rem; }
+
+    /* ── TICKETS SECTION ───────────────────────────── */
+    #tickets {
+      padding: 96px 0;
+      background:
+        linear-gradient(rgba(250,247,232,0.94), rgba(250,247,232,0.97)),
+        url('/assets/img/seagreens-bcf.svg') no-repeat right -140px top 40px / 420px,
+        url('/assets/img/bcf-main.svg') no-repeat left -110px bottom -30px / 360px;
+    }
+    .events-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .event-section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .event-section-divider {
+      flex: 1;
+      height: 1px;
+      background: rgba(25,76,42,0.12);
+    }
+    .event-section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .event-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--forest);
+      margin-top: 4px;
+    }
+    .event-section-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .event-section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+    }
+    .tickets-toolbar {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(25,76,42,0.12);
+      box-shadow: 0 10px 34px rgba(25,76,42,0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+      display: none;
+    }
+    .search-input-events, .sort-select {
+      width: 100%;
+      border: 1.5px solid rgba(25,76,42,0.16);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--charcoal);
+      padding: 12px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input-events:focus, .sort-select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(38,98,95,0.14);
+    }
+    .chip-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip-btn {
+      border: 1px solid rgba(25,76,42,0.2);
+      background: #fff;
+      color: var(--forest);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Josefin Sans', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip-btn:hover { transform: translateY(-1px); }
+    .chip-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .ticket-stats-note {
+      margin: 10px 0 22px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    /* ── EVENT CARDS (Competition Card Design) ─────── */
+    .event-card {
+      background: #fff;
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 26px 60px rgba(90,56,33,0.08);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-card:hover { transform: translateY(-4px); }
+    .event-card-media {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+    }
+    .event-card-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .event-card:hover .event-card-image { transform: scale(1.05); }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .overlay-competition {
+      background: linear-gradient(to top, rgba(56,33,21,1) 0%, rgba(56,33,21,0.82) 40%, rgba(56,33,21,0.1) 100%);
+    }
+    .overlay-workshop {
+      background: linear-gradient(to top, rgba(27,38,24,1) 0%, rgba(27,38,24,0.82) 40%, rgba(27,38,24,0.15) 100%);
+    }
+    .overlay-bundle {
+      background: linear-gradient(to top, rgba(120,53,15,1) 0%, rgba(120,53,15,0.82) 40%, rgba(120,53,15,0.12) 100%);
+    }
+    .card-image-content {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+    }
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-bcf-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .card-title {
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      line-height: 1.25;
+      margin-top: 14px;
+    }
+    .card-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+      font-size: 1.1rem;
+    }
+    .card-desc-overlay {
+      margin-top: auto;
+      padding-top: 16px;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .event-card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .schedule-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .schedule-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .pill-day   { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .pill-date  { background: #fdf8f6; border: 1px solid #e7d3c8; color: #7c3f24; }
+    .pill-time  { background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; }
+    .pill-slots { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; }
+    .tagline-box {
+      border-radius: 1.5rem;
+      border: 1px solid;
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+    .tagline-box-competition { background: #fffbeb; border-color: #fef3c7; }
+    .tagline-box-workshop    { background: #f0fdf4; border-color: #dcfce7; }
+    .tagline-box-bundle    { background: #fffbeb; border-color: #fef3c7; }
+    .tagline-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--forest);
+    }
+    .inclusions-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+    .inclusions-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .inclusion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    .inclusion-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .inclusion-svg {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+    }
+    .inclusion-icon-competition { background: #fffbeb; border-color: #fef3c7; color: #b45309; }
+    .inclusion-icon-workshop    { background: #f0fdf4; border-color: #dcfce7; color: #166534; }
+    .inclusion-icon-bundle  { background: #fffbeb; border-color: #fef3c7; color: #b45309; }
+    .inclusion-text { padding-top: 10px; }
+    /* ── Bundle details modal ───────────────────────── */
+    .bundle-modal-backdrop {
+      position: fixed; inset: 0; z-index: 1100;
+      background: rgba(10,26,15,0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .bundle-modal-backdrop.open { opacity: 1; pointer-events: all; }
+    .bundle-modal {
+      background: #fff; border-radius: 1.5rem;
+      width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto;
+      padding: 28px 24px 32px; position: relative;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+    }
+    .bundle-modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 44px; height: 44px; border: none; background: #f5f5f5;
+      border-radius: 50%; font-size: 1.5rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #555; line-height: 1; padding: 0;
+    }
+    .bundle-modal-close:hover { background: #ffe8cc; color: #92400e; }
+    .bundle-modal-header { margin-bottom: 20px; padding-right: 48px; }
+    .bundle-modal-header h3 {
+      font-size: 1.35rem; margin: 8px 0 4px;
+    }
+    .bundle-modal-price { color: #92400e; font-weight: 600; font-size: 1rem; margin: 0; }
+    .bundle-modal-section { margin-top: 20px; }
+    .bundle-modal-section-label {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #92400e;
+      margin-bottom: 10px;
+    }
+    .bundle-details-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #b45309; text-decoration: underline;
+      text-decoration-color: rgba(180,83,9,0.35);
+      padding: 0; margin-bottom: 14px; display: block;
+    }
+    .bundle-details-btn:hover { color: #92400e; }
+    /* ── Bundle split image ─────────────────────────── */
+    .bundle-split-media {
+      position: absolute; inset: 0; display: flex;
+    }
+    .bundle-half-img {
+      width: 50%; height: 100%; object-fit: cover; display: block;
+    }
+    .bundle-split-divider {
+      width: 2px; flex-shrink: 0;
+      background: linear-gradient(to bottom,
+        rgba(245,158,11,0.0), rgba(245,158,11,0.25), rgba(245,158,11,0.0));
+      z-index: 1;
+    }
+    .card-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      margin-top: 20px;
+      border-top: 1px solid rgba(25,76,42,0.08);
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .card-price-sub { font-size: 0.85rem; color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 400; }
+    .slots-indicator { text-align: right; }
+    .slots-count     { font-family: 'Josefin Sans', sans-serif; font-size: 0.75rem; color: var(--muted); }
+    .slots-bar       { height: 4px; background: rgba(25,76,42,0.1); border-radius: 2px; margin-top: 4px; overflow: hidden; width: 90px; }
+    .slots-bar-fill  { height: 100%; background: var(--sage); border-radius: 2px; transition: width 0.4s ease; }
+    .slots-bar-fill.urgent { background: #e53e3e; }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+    .card-actions .btn { flex: 1; }
+    .book-btn { width: 100%; }
+
+    /* ── GUIDELINES MODAL ──────────────────────────── */
+    .guidelines-overlay {
+      position: fixed; inset: 0; background: rgba(10,26,15,0.72); backdrop-filter: blur(6px);
+      z-index: 1100; display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .guidelines-overlay.open { opacity: 1; pointer-events: all; }
+    .guidelines-modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%; max-width: 860px;
+      height: 90vh; height: 90dvh;
+      display: flex; flex-direction: column;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+      transform: translateY(20px) scale(0.98); transition: transform 0.25s;
+      overflow: hidden;
+    }
+    .guidelines-overlay.open .guidelines-modal { transform: translateY(0) scale(1); }
+    .guidelines-modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px;
+      border-bottom: 1px solid rgba(25,76,42,0.1);
+      flex-shrink: 0;
+    }
+    .guidelines-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--forest);
+      margin: 0;
+    }
+    .guidelines-modal-badge {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+    .guidelines-modal-close {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(25,76,42,0.06); cursor: pointer; font-size: 1.2rem;
+      color: var(--muted); transition: all 0.2s; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .guidelines-modal-close:hover { background: rgba(25,76,42,0.14); color: var(--charcoal); }
+    /* ── Guidelines image gallery ── */
+    .guidelines-gallery {
+      flex: 1; overflow-y: auto; background: #1a1a1a;
+      display: flex; flex-direction: column; gap: 6px; padding: 6px;
+      scroll-behavior: smooth;
+    }
+    .guidelines-gallery-img {
+      width: 100%; display: block; border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .guidelines-modal-footer {
+      padding: 14px 28px;
+      border-top: 1px solid rgba(25,76,42,0.08);
+      display: flex; justify-content: flex-end; gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .guidelines-modal { border-radius: 20px 20px 0 0; height: 95vh; height: 95dvh; }
+      .guidelines-overlay { align-items: flex-end; padding: 0; }
+    }
+
+    /* ── BOOKING MODAL ─────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(10,26,15,0.65); backdrop-filter: blur(4px);
+      z-index: 1000; display: flex; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background:
+        linear-gradient(rgba(255,255,255,0.94), rgba(255,255,255,0.97)),
+        url('/assets/img/seagreens-bcf.svg') center/cover no-repeat;
+      border-radius: 24px; width: 100%; max-width: 520px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+      transform: translateY(20px) scale(0.98); transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-header {
+      padding: 28px 32px 0; display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(25,76,42,0.06);
+      cursor: pointer; font-size: 1.1rem; color: var(--muted); transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .modal-close:hover { background: rgba(25,76,42,0.12); color: var(--charcoal); }
+    .modal-body   { padding: 24px 32px; }
+    .modal-footer { padding: 0 32px 32px; }
+    .modal-cover {
+      margin: 14px 32px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(25,76,42,0.12);
+      height: 190px;
+      background: #ecf2ec;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(9, 23, 14, 0.16);
+    }
+    .modal-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .modal:hover .modal-cover img {
+      transform: scale(1.04);
+    }
+    .modal-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(8, 21, 13, 0.16), rgba(8, 21, 13, 0.56));
+      pointer-events: none;
+    }
+    .modal-cover-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+    }
+    .modal-cover-chip {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      background: rgba(10, 26, 15, 0.36);
+      backdrop-filter: blur(2px);
+    }
+    .modal-cover-kicker {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      color: #fff;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .modal-event-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      background: rgba(25,76,42,0.06); border-radius: 50px; margin-bottom: 12px;
+    }
+    .modal-event-name { font-size: 1.4rem; font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 4px; }
+    .modal-event-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; }
+
+    /* Progress steps */
+    .steps { display: flex; gap: 0; margin-bottom: 28px; counter-reset: step; }
+    .step {
+      flex: 1; text-align: center; position: relative; padding-bottom: 16px;
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+    }
+    .step::before {
+      content: counter(step); counter-increment: step;
+      width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 8px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(25,76,42,0.08); color: var(--muted); transition: all 0.25s;
+    }
+    .step::after {
+      content: ''; position: absolute; top: 14px; left: calc(50% + 14px);
+      width: calc(100% - 28px); height: 2px; background: rgba(25,76,42,0.1);
+    }
+    .step:last-child::after { display: none; }
+    .step.active::before { background: var(--forest); color: var(--white); }
+    .step.done::before   { background: var(--sage);   color: var(--white); content: '✓'; }
+    .step.active         { color: var(--forest); }
+
+    /* Form */
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-family: 'Josefin Sans', sans-serif; font-size: 0.73rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .form-input {
+      width: 100%; padding: 12px 16px; border: 1.5px solid rgba(25,76,42,0.15);
+      border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--sage); background: var(--white); }
+    .form-input.error { border-color: #e53e3e !important; }
+    .form-error { color: #e53e3e; font-size: 0.78rem; margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+    .form-hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .slots-selector { display: flex; align-items: center; gap: 16px; }
+    .slots-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid rgba(25,76,42,0.2);
+      background: transparent; font-size: 1.1rem; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; color: var(--forest);
+    }
+    .slots-btn:hover { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .slots-num { font-size: 1.4rem; font-weight: 600; min-width: 32px; text-align: center; color: var(--forest); }
+
+    /* Review step */
+    .review-card {
+      background: rgba(25,76,42,0.04); border-radius: 14px; padding: 20px;
+      border: 1px solid rgba(25,76,42,0.1); margin-bottom: 20px;
+    }
+    .review-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 8px 0; border-bottom: 1px solid rgba(25,76,42,0.07);
+    }
+    .review-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-key   { font-size: 0.82rem; color: var(--muted); }
+    .review-value { font-size: 0.9rem; color: var(--charcoal); font-weight: 500; text-align: right; max-width: 60%; word-break: break-word; }
+    .review-total-row { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; }
+    .review-total-label { font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .review-total-value { font-size: 2rem; font-family: 'Playfair Display', serif; color: var(--forest); font-weight: 700; }
+    .modal-btn-row { display: flex; gap: 12px; }
+    .modal-btn-row .btn { flex: 1; justify-content: center; }
+
+    /* Loading overlay */
+    .modal-loading {
+      position: absolute; inset: 0; background: rgba(255,255,255,0.9);
+      border-radius: 24px; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 16px; z-index: 10; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .modal-loading.show { opacity: 1; pointer-events: all; }
+    .spinner {
+      width: 40px; height: 40px; border: 3px solid rgba(25,76,42,0.15);
+      border-top-color: var(--forest); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .modal-loading p { color: var(--forest); font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.1em; font-size: 0.83rem; }
+
+    /* Alert */
+    .alert {
+      padding: 12px 16px; border-radius: 10px; font-size: 0.88rem;
+      margin-bottom: 16px; display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error   { background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; }
+    .alert-success { background: #f0fff4; border: 1px solid #c6f6d5; color: #276749; }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      background: #2d5016; color: rgba(255,255,255,0.75);
+      position: relative; overflow: hidden;
+    }
+    .footer-inner { padding: 64px 24px 0; max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand-col { grid-column: 1 / -1; }
+    .footer-logo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .footer-logo-row img { height: 48px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
+    .footer-logo-text h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; color: #fff; line-height: 1.1; }
+    .footer-logo-text p { font-size: 0.65rem; letter-spacing: 0.25em; color: rgba(255,255,255,0.45); }
+    .footer-desc { color: rgba(200,220,200,0.85); line-height: 1.75; max-width: 480px; font-size: 0.95rem; margin-bottom: 16px; }
+    .footer-desc-2 { color: rgba(200,220,200,0.85); line-height: 1.75; max-width: 480px; font-size: 0.95rem; margin-bottom: 12px; }
+    .footer-aira { height: 80px; width: auto; object-fit: contain; margin: 8px 0 24px; }
+    .footer-col-title {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 0.875rem; color: rgba(180,210,180,0.8); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+    .footer-links a:hover { color: #f97316; }
+    .footer-contact-row { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; color: rgba(180,210,180,0.8); margin-bottom: 12px; }
+    .footer-contact-row i { margin-top: 2px; flex-shrink: 0; }
+    .footer-join-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f97316; color: #fff; padding: 10px 20px;
+      border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; transition: background 0.2s; margin-top: 8px;
+      white-space: nowrap;
+    }
+    .footer-join-btn:hover { background: #ea6c0a; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12); padding: 32px 24px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+      .footer-brand-col { grid-column: auto; }
+      .footer-inner { padding: 64px 32px 0; }
+    }
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-brand-col { grid-column: auto; }
+    }
+
+    /* ── Sold out state ────────────────────────────── */
+    .sold-out .book-btn { background: var(--muted); border-color: var(--muted); cursor: not-allowed; opacity: 0.7; }
+    .sold-out .book-btn:hover { transform: none; box-shadow: none; }
+
+    /* ── Responsive tweaks ─────────────────────────── */
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      #hero { padding-top: 110px; padding-bottom: 64px; }
+      .hero-subtitle { letter-spacing: 0.18em; font-size: 0.95rem; }
+      .hero-dates { font-size: 0.78rem; letter-spacing: 0.08em; padding: 8px 14px; }
+      .hero-desc { font-size: 0.95rem; margin-bottom: 28px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .modal-btn-row { flex-direction: column; }
+      .modal-btn-row .btn { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .hero-logo { height: 108px; }
+      .hero-title { font-size: 2.4rem; }
+      .tickets-toolbar { grid-template-columns: 1fr; }
+      .modal { border-radius: 20px 20px 0 0; max-height: 95vh; max-height: 95dvh; }
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .bundle-modal-backdrop { align-items: flex-end; padding: 0; }
+      .bundle-modal { border-radius: 1.5rem 1.5rem 0 0; max-height: 90vh; max-height: 90dvh; }
+      .event-card-media { height: 260px; }
+      .modal-body, .modal-footer { padding-left: 24px; padding-right: 24px; }
+      .modal-header { padding-left: 24px; padding-right: 24px; }
+      .modal-cover { margin-left: 24px; margin-right: 24px; }
+      .modal-cover { height: 176px; }
+      .events-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────── -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="/register/assets/img/transparent-bcf-logo.webp" alt="Bukidnon Coffee Festival Logo" id="nav-logo-img" class="logo-img logo-nav" fetchpriority="high" onerror="this.style.display='none'" />
+      <span class="nav-logo-text">Bukidnon Coffee Festival</span>
+    </a>
+    <a href="https://coffee.bukidnon.biz" class="btn btn-ghost btn-sm nav-cta">Home</a>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-decor-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <img src="/register/assets/img/transparent-bcf-logo.webp" alt="Bukidnon Coffee Festival Logo" class="hero-logo logo-img logo-hero"
+         decoding="async" onerror="this.style.display='none'" />
+      <p class="hero-subtitle">Bukidnon Coffee Festival 2026</p>
+      <h1 class="hero-title">Book Your<br/>Ticket Slots</h1>
+      <div class="hero-dates">
+        <span>🎟</span> Ticketing Portal &nbsp;·&nbsp; Limited Slots
+      </div>
+      <p class="hero-desc">
+        Select your ticketed event and reserve your slot. Event details and full program are available on the dedicated festival details page.
+      </p>
+      <div class="hero-actions">
+        <a href="#tickets" class="btn btn-primary">Buy Ticket</a>
+        <a href="#tickets" class="btn btn-ghost">View Ticket Options</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>↓</span> scroll
+  </div>
+</section>
+
+<!-- ── TICKETS ────────────────────────────────────────────── -->
+<section id="tickets">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Ticketed Events</div>
+      <h2 class="section-title">Reserve Your Slot</h2>
+      <p class="section-desc">Limited seats available for these exclusive workshops and competitions. Secure yours before they're gone.</p>
+    </div>
+    <div class="tickets-toolbar">
+      <input id="event-search" class="search-input-events" type="search" placeholder="Search event, tagline, or date..." />
+      <select id="event-sort" class="sort-select" aria-label="Sort events">
+        <option value="slots-asc">Availability: Low to High</option>
+        <option value="slots-desc">Availability: High to Low</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+      <div class="chip-group" aria-label="Event category filter">
+        <button type="button" class="chip-btn active" data-filter="all">All</button>
+        <button type="button" class="chip-btn" data-filter="Competition">Competition</button>
+        <button type="button" class="chip-btn" data-filter="Workshop">Workshop</button>
+        <button type="button" class="chip-btn" data-filter="Bundle">Bundle</button>
+      </div>
+    </div>
+    <div class="ticket-stats-note">
+      <span id="result-count">0 events</span>
+      <span id="slot-count">0 slots available</span>
+    </div>
+    <div class="events-grid" id="events-grid">
+      <div style="text-align:center;padding:48px;color:var(--muted);grid-column:1/-1;">
+        Loading events…
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Brand (spans full width on mobile/tablet, 2fr on desktop) -->
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <img src="/register/assets/img/BCF.webp" alt="Bukidnon Coffee Festival" loading="lazy" decoding="async" />
+          <div class="footer-logo-text">
+            <h3>BUKIDNON</h3>
+            <p>COFFEE FESTIVAL</p>
+          </div>
+        </div>
+        <p class="footer-desc">Celebrating the finest mountain-grown coffee in the Philippines. Join us every year for three days of coffee, culture, and community in the heart of Bukidnon.</p>
+        <p class="footer-desc-2">The Bukidnon Coffee Festival website is built thru the</p>
+        <img src="/register/assets/img/project-aira-x-devcon-buk.png" alt="Project AIRA" class="footer-aira" loading="lazy" decoding="async" />
+      </div>
+
+      <!-- Explore -->
+      <div>
+        <p class="footer-col-title">Explore</p>
+        <ul class="footer-links">
+          <li><a href="#hero">About the Festival</a></li>
+          <li><a href="#tickets">Get Tickets</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <div class="footer-contact-row">
+          <i class="ri-map-pin-line"></i>
+          <span>Bukidnon Province, Philippines</span>
+        </div>
+        <div class="footer-contact-row">
+          <i class="ri-mail-line"></i>
+          <span>bukidnoncoffeefestival@gmail.com</span>
+        </div>
+        <div class="footer-contact-row">
+          <i class="ri-phone-line"></i>
+          <span>+63 927 360 5799</span>
+        </div>
+        <a href="https://coffee.bukidnon.biz/register" class="footer-join-btn">
+          <i class="ri-user-add-line"></i>
+          <span>Join the Festival</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Bukidnon Coffee Festival. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ── GUIDELINES MODAL ─────────────────────────────────────── -->
+<div class="guidelines-overlay" id="guidelines-overlay" role="dialog" aria-modal="true" aria-labelledby="guidelines-title">
+  <div class="guidelines-modal">
+    <div class="guidelines-modal-header">
+      <div>
+        <div class="guidelines-modal-badge" id="guidelines-badge">Competition Guidelines</div>
+        <h2 class="guidelines-modal-title" id="guidelines-title">Event Guidelines</h2>
+      </div>
+      <button class="guidelines-modal-close" id="guidelines-close" aria-label="Close guidelines">×</button>
+    </div>
+    <div class="guidelines-gallery" id="guidelines-gallery"></div>
+    <div class="guidelines-modal-footer">
+      <a id="guidelines-download" href="#" download class="btn btn-outline btn-sm">
+        <i class="ri-download-line"></i> Download PDF
+      </a>
+      <button class="btn btn-primary btn-sm" id="guidelines-close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── BUNDLE DETAILS MODAL ────────────────────────────────── -->
+<div class="bundle-modal-backdrop" id="bundle-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bundle-modal-title">
+  <div class="bundle-modal">
+    <button class="bundle-modal-close" id="bundle-modal-close" aria-label="Close details">&times;</button>
+    <div id="bundle-modal-body"></div>
+  </div>
+</div>
+
+<!-- ── BOOKING MODAL ──────────────────────────────────────── -->
+<div class="modal-overlay" id="booking-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="booking-modal">
+    <div class="modal-loading" id="modal-loading">
+      <div class="spinner"></div>
+      <p>Preparing your payment…</p>
+    </div>
+
+    <div class="modal-header">
+      <div>
+        <div class="modal-event-badge label" id="modal-badge">Competition</div>
+        <h2 class="modal-event-name" id="modal-title">Event Name</h2>
+        <p class="modal-event-meta" id="modal-meta">Date · Time</p>
+      </div>
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    </div>
+
+    <div class="modal-cover">
+      <img id="modal-image" src="/assets/img/herosectionbackground.webp" alt="Selected event image" decoding="async" />
+      <div class="modal-cover-top">
+        <span class="modal-cover-chip" id="modal-cover-category">Competition</span>
+        <span class="modal-cover-chip" id="modal-cover-day">Day 1</span>
+      </div>
+      <div class="modal-cover-kicker">Festival Ticket Preview</div>
+    </div>
+
+    <div class="modal-body">
+      <!-- Step indicator -->
+      <div class="steps">
+        <div class="step active" id="step-1-dot">Your Details</div>
+        <div class="step"       id="step-2-dot">Review</div>
+      </div>
+
+      <!-- Step 1: Form -->
+      <div id="modal-step-1">
+        <div class="alert alert-error" id="form-alert"></div>
+        <div class="form-group">
+          <label class="form-label" for="field-name">Full Name</label>
+          <input type="text" id="field-name" class="form-input" placeholder="Juan dela Cruz" autocomplete="name" />
+          <div class="form-error" id="err-name">Please enter your full name.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-email">Email Address</label>
+          <input type="email" id="field-email" class="form-input" placeholder="juan@example.com" autocomplete="email" />
+          <div class="form-error" id="err-email">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="field-phone">Mobile Number</label>
+          <input type="tel" id="field-phone" class="form-input" placeholder="+63 912 345 6789" autocomplete="tel" />
+          <div class="form-error" id="err-phone">Please enter a valid phone number.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Number of Slots</label>
+          <div class="slots-selector">
+            <button class="slots-btn" id="slots-minus" type="button">−</button>
+            <span class="slots-num" id="slots-display">1</span>
+            <button class="slots-btn" id="slots-plus" type="button">+</button>
+          </div>
+          <p class="form-hint" id="slots-hint">1 slot available</p>
+        </div>
+      </div>
+
+      <!-- Step 2: Review -->
+      <div id="modal-step-2" style="display:none">
+        <div class="review-card">
+          <div class="review-row">
+            <span class="review-key">Event</span>
+            <span class="review-value" id="review-event">—</span>
+          </div>
+          <div class="review-row">
+            <span class="review-key">Date & Time</span>
+            <span class="review-value" id="review-datetime">—</span>
+          </div>
+          <div class="review-row">
+            <span class="review-key">Name</span>
+            <span class="review-value" id="review-name">—</span>
+          </div>
+          <div class="review-row">
+            <span class="review-key">Email</span>
+            <span class="review-value" id="review-email">—</span>
+          </div>
+          <div class="review-row">
+            <span class="review-key">Phone</span>
+            <span class="review-value" id="review-phone">—</span>
+          </div>
+          <div class="review-row">
+            <span class="review-key">Slots</span>
+            <span class="review-value" id="review-slots">—</span>
+          </div>
+        </div>
+        <div class="review-total-row">
+          <span class="review-total-label">Total Amount</span>
+          <span class="review-total-value" id="review-total">₱0</span>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:8px;">
+          You'll be redirected to Xendit's secure payment page. Payments accepted via GCash, Maya, credit/debit cards, and over-the-counter.
+        </p>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <!-- Step 1 footer -->
+      <div id="footer-step-1">
+        <button class="btn btn-primary" id="btn-to-review" style="width:100%;">Continue to Checkout →</button>
+      </div>
+      <!-- Step 2 footer -->
+      <div id="footer-step-2" style="display:none" class="modal-btn-row">
+        <button class="btn btn-outline" id="btn-back">← Back</button>
+        <button class="btn btn-primary" id="btn-pay">Proceed to Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+//  App State
+// ─────────────────────────────────────────────────────────
+let eventsData = [];
+let currentEvent = null;
+let currentSlots = 1;
+const EVENT_IMAGES = {
+  latte: '/register/assets/img/LatteArt.webp',
+  brewers: '/register/assets/img/brewdown.webp',
+  roasting: '/register/assets/img/roastingworkshop.webp',
+  brewing: '/register/assets/img/brewingWorkshop.webp'
+};
+const filters = {
+  category: 'all',
+  query: '',
+  sort: 'slots-asc'
+};
+
+function resolveEventVisual(event) {
+  const name = String(event?.name || '').toLowerCase();
+
+  if (name.includes('latte art')) {
+    return { src: EVENT_IMAGES.latte, position: 'center 42%' };
+  }
+  if (name.includes('brewers cup') || name.includes('origins')) {
+    return { src: EVENT_IMAGES.brewers, position: 'center 45%' };
+  }
+  if (name.includes('roasting')) {
+    return { src: EVENT_IMAGES.roasting, position: 'center 36%' };
+  }
+  if (name.includes('advanced brewing') || name.includes('creating your cup')) {
+    return { src: EVENT_IMAGES.brewing, position: 'center 34%' };
+  }
+
+  return event?.category === 'Workshop'
+    ? { src: EVENT_IMAGES.brewing, position: 'center 38%' }
+    : { src: EVENT_IMAGES.latte, position: 'center 42%' };
+}
+
+// ─────────────────────────────────────────────────────────
+//  Nav scroll effect
+// ─────────────────────────────────────────────────────────
+function syncNavScrollBrand() {
+  const nav = document.getElementById('nav');
+  const navLogo = document.getElementById('nav-logo-img');
+  const isScrolled = window.scrollY > 60;
+
+  nav.classList.toggle('scrolled', isScrolled);
+  if (navLogo) {
+    navLogo.src = isScrolled ? '/register/assets/img/BCF.webp' : '/register/assets/img/transparent-bcf-logo.webp';
+  }
+}
+
+window.addEventListener('scroll', syncNavScrollBrand);
+
+// ─────────────────────────────────────────────────────────
+//  Load events
+// ─────────────────────────────────────────────────────────
+async function loadEvents() {
+  try {
+    const res  = await fetch('/api/events');
+    const data = await res.json();
+    eventsData = data.events || [];
+    wireFilters();
+    renderFilteredEvents();
+  } catch (e) {
+    document.getElementById('events-grid').innerHTML =
+      '<p style="color:var(--muted);text-align:center;grid-column:1/-1">Could not load events. Please refresh.</p>';
+  }
+}
+
+function wireFilters() {
+  const search = document.getElementById('event-search');
+  const sort = document.getElementById('event-sort');
+  const chips = document.querySelectorAll('.chip-btn');
+  if (!search || !sort || !chips.length) return;
+
+  search.addEventListener('input', (e) => {
+    filters.query = e.target.value.trim().toLowerCase();
+    renderFilteredEvents();
+  });
+
+  sort.addEventListener('change', (e) => {
+    filters.sort = e.target.value;
+    renderFilteredEvents();
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      filters.category = chip.dataset.filter;
+      renderFilteredEvents();
+    });
+  });
+}
+
+function renderFilteredEvents() {
+  const filtered = eventsData
+    .filter((ev) => {
+      const categoryOK = filters.category === 'all' || ev.category === filters.category;
+      const querySource = `${ev.name} ${ev.tagline || ''} ${ev.date || ''}`.toLowerCase();
+      const queryOK = !filters.query || querySource.includes(filters.query);
+      return categoryOK && queryOK;
+    })
+    .sort((a, b) => {
+      if (filters.sort === 'price-asc') return a.price - b.price;
+      if (filters.sort === 'price-desc') return b.price - a.price;
+      if (filters.sort === 'slots-desc') return b.available_slots - a.available_slots;
+      return a.available_slots - b.available_slots;
+    });
+
+  const totalSlots = filtered.reduce((sum, ev) => sum + (ev.available_slots || 0), 0);
+  document.getElementById('result-count').textContent = `${filtered.length} event${filtered.length === 1 ? '' : 's'} shown`;
+  document.getElementById('slot-count').textContent = `${totalSlots} slots currently available`;
+  renderEventCards(filtered);
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function buildCardHTML(ev, dayLabels, compInclusions, workshopInclusions) {
+  const filled      = ev.total_slots - ev.available_slots;
+  const pct         = Math.round((filled / ev.total_slots) * 100);
+  const visual      = resolveEventVisual(ev);
+  const isComp      = ev.category === 'Competition';
+  const isBundle    = ev.category === 'Bundle';
+  const accentClass = isComp ? 'competition' : (isBundle ? 'bundle' : 'workshop');
+  const dayLabel    = isBundle ? 'Multi-Day' : (dayLabels[ev.day] || `Day ${ev.day}`);
+
+  // Effective slots for bundles = min(bundle slots, each component's slots)
+  const displaySlots = isBundle
+    ? Math.min(ev.available_slots, ...(ev.bundle_components || []).map(c => {
+        const found = eventsData.find(e => e.id === c.id);
+        return found ? found.available_slots : ev.available_slots;
+      }))
+    : ev.available_slots;
+  const soldOut     = displaySlots === 0;
+  const urgent      = displaySlots > 0 && displaySlots <= 5;
+  const slotsLabel  = soldOut ? 'Fully Booked' : (urgent ? `⚠ Only ${displaySlots} left` : `${displaySlots} Slots`);
+  const icon        = isComp ? 'ri-cup-line' : (isBundle ? 'ri-gift-line' : 'ri-book-open-line');
+  const ctaLabel    = soldOut ? 'Fully Booked' : (isComp ? 'Register' : (isBundle ? 'Buy Bundle' : 'Buy Workshop Slot'));
+
+  // For bundles: sum inclusions from each component event's category
+  let inclusions;
+  if (isBundle && ev.bundle_components && ev.bundle_components.length) {
+    inclusions = [];
+    ev.bundle_components.forEach((comp) => {
+      const compIsComp = comp.category === 'Competition';
+      (compIsComp ? compInclusions : workshopInclusions).forEach((inc) => {
+        inclusions.push({ ...inc, text: `${inc.text} (${esc(comp.name.split(':')[0].trim())})` });
+      });
+    });
+  } else {
+    inclusions = isComp ? compInclusions : workshopInclusions;
+  }
+
+  const mediaHTML = (isBundle && ev.bundle_components?.length >= 2)
+    ? (() => {
+        const v0 = resolveEventVisual(ev.bundle_components[0]);
+        const v1 = resolveEventVisual(ev.bundle_components[1]);
+        return `<div class="bundle-split-media">
+          <img class="bundle-half-img" src="${v0.src}" alt="" loading="lazy" style="object-position:${v0.position}" />
+          <div class="bundle-split-divider"></div>
+          <img class="bundle-half-img" src="${v1.src}" alt="" loading="lazy" style="object-position:${v1.position}" />
+        </div>`;
+      })()
+    : `<img class="event-card-image" src="${visual.src}" alt="${esc(ev.name)}" loading="lazy" style="object-position:${visual.position}" />`;
+
+  const inclusionsHTML = `
+    <div class="inclusions-label">Inclusions</div>
+    <ul class="inclusions-list">
+      ${inclusions.map(inc => `
+        <li class="inclusion-item">
+          <span class="inclusion-icon inclusion-icon-${accentClass}">
+            <img src="${inc.img}" alt="" aria-hidden="true" class="inclusion-svg" />
+          </span>
+          <span class="inclusion-text">${inc.text}</span>
+        </li>`).join('')}
+    </ul>`;
+
+  return `
+  <article class="event-card${soldOut ? ' sold-out' : ''}">
+    <div class="event-card-media">
+      ${mediaHTML}
+      <div class="card-overlay overlay-${accentClass}"></div>
+      <div class="card-image-content">
+        <div class="card-top-row">
+          <div>
+            <img src="/register/assets/img/BCF.webp" alt="Bukidnon Coffee Festival" class="card-bcf-logo" />
+            <span class="card-eyebrow">${esc(ev.category)}</span>
+            <h3 class="card-title">${esc(ev.name)}</h3>
+          </div>
+          <div class="card-icon-btn" aria-hidden="true"><i class="${icon}"></i></div>
+        </div>
+        <p class="card-desc-overlay">${esc(ev.description)}</p>
+      </div>
+    </div>
+    <div class="event-card-body">
+      <div class="schedule-pills">
+        <span class="schedule-pill pill-day">${esc(dayLabel)}</span>
+        <span class="schedule-pill pill-date">${esc(ev.date)}</span>
+        <span class="schedule-pill pill-time">${esc(ev.time)}</span>
+        <span class="schedule-pill pill-slots">${esc(slotsLabel)}</span>
+      </div>
+      ${ev.tagline ? `<div class="tagline-box tagline-box-${accentClass}"><p class="tagline-text">&ldquo;${esc(ev.tagline)}&rdquo;</p></div>` : ''}
+      ${isBundle
+        ? `<button type="button" class="bundle-details-btn" data-bundle-details-id="${ev.id}">What&rsquo;s included? &rarr;</button>`
+        : inclusionsHTML
+      }
+      <div class="card-price-row">
+        <span class="card-price">₱${ev.price.toLocaleString()}<span class="card-price-sub"> / ${isBundle ? 'bundle' : 'slot'}</span></span>
+        <div class="slots-indicator">
+          <div class="slots-count">${soldOut ? 'Fully Booked' : (urgent ? `⚠ Only ${displaySlots} left!` : displaySlots + ' / ' + ev.total_slots + ' slots')}</div>
+          <div class="slots-bar"><div class="slots-bar-fill${pct >= 80 ? ' urgent' : ''}" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        ${isComp
+          ? `<button type="button" class="btn btn-outline btn-sm" data-guidelines-id="${ev.id}">View Guidelines</button>`
+          : ''
+        }
+        <button class="btn btn-primary btn-sm book-btn" data-event-id="${ev.id}" ${soldOut ? 'disabled' : ''}>${ctaLabel}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function buildSectionHTML(label, title, events, dayLabels, compInclusions, workshopInclusions) {
+  const count = events.length;
+  const cardsHTML = events.map(ev => buildCardHTML(ev, dayLabels, compInclusions, workshopInclusions)).join('');
+  return `
+  <div class="event-section">
+    <div class="event-section-header">
+      <div>
+        <div class="event-section-label">${label}</div>
+        <h3 class="event-section-title">${title}</h3>
+        <p class="event-section-count">${count} event${count === 1 ? '' : 's'}</p>
+      </div>
+      <div class="event-section-divider"></div>
+    </div>
+    <div class="event-section-grid">${cardsHTML}</div>
+  </div>`;
+}
+
+function renderEventCards(events) {
+  const grid = document.getElementById('events-grid');
+  if (!events.length) { grid.innerHTML = '<p style="text-align:center;color:var(--muted)">No events found.</p>'; return; }
+
+  const dayLabels = { 1: 'Day 1 · Friday', 2: 'Day 2 · Saturday', 3: 'Day 3 · Sunday' };
+
+  const compInclusions = [
+    { img: '/register/assets/img/icon-MEAL.svg',  text: '1 Meal' },
+    { img: '/register/assets/img/icon-SNACK.svg', text: '1 Snack' },
+    { img: '/register/assets/img/icon-KIT.svg',   text: 'Participants Kit (Bag, Cupping Spoon, T-shirt, Small Bukidnon Coffee Festival Token)' },
+    { img: '/register/assets/img/icon-CERT.svg',  text: 'Certificate' },
+  ];
+  const workshopInclusions = [
+    { img: '/register/assets/img/icon-KIT.svg',  text: 'Workshop Materials' },
+    { img: '/register/assets/img/icon-CERT.svg', text: 'Certificate of Completion' },
+  ];
+
+  const bundles      = events.filter(ev => ev.category === 'Bundle');
+  const competitions = events.filter(ev => ev.category === 'Competition');
+  const workshops    = events.filter(ev => ev.category === 'Workshop');
+
+  let html = '';
+  if (bundles.length) {
+    html += buildSectionHTML('Save More', 'Bundle Promos', bundles, dayLabels, compInclusions, workshopInclusions);
+  }
+  if (competitions.length) {
+    html += buildSectionHTML('Feature Events', 'Coffee Competitions', competitions, dayLabels, compInclusions, workshopInclusions);
+  }
+  if (workshops.length) {
+    html += buildSectionHTML('Hands-On Sessions', 'Workshops', workshops, dayLabels, compInclusions, workshopInclusions);
+  }
+  grid.innerHTML = html;
+
+  document.querySelectorAll('[data-event-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      openModal(parseInt(btn.dataset.eventId, 10));
+    });
+  });
+
+  document.querySelectorAll('[data-guidelines-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openGuidelines(parseInt(btn.dataset.guidelinesId, 10));
+    });
+  });
+
+  document.querySelectorAll('[data-bundle-details-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openBundleDetailsModal(parseInt(btn.dataset.bundleDetailsId, 10));
+    });
+  });
+}
+
+// ─────────────────────────────────────────────────────────
+//  Guidelines modal
+// ─────────────────────────────────────────────────────────
+const GUIDELINES_DATA = {
+  brewers: {
+    pdf:    '/register/assets/pdf/brewers-cup-guidelines.pdf',
+    images: [
+      '/register/assets/img/guidelines/brewers-cup-1.jpg',
+      '/register/assets/img/guidelines/brewers-cup-2.jpg',
+      '/register/assets/img/guidelines/brewers-cup-3.jpg',
+      '/register/assets/img/guidelines/brewers-cup-4.jpg',
+    ]
+  },
+  latte: {
+    pdf:    '/register/assets/pdf/latte-art-guidelines.pdf',
+    images: [
+      '/register/assets/img/guidelines/latte-art-1.jpg',
+      '/register/assets/img/guidelines/latte-art-2.jpg',
+      '/register/assets/img/guidelines/latte-art-3.jpg',
+    ]
+  },
+};
+
+function resolveGuidelinesData(event) {
+  const name = String(event?.name || '').toLowerCase();
+  if (name.includes('brewers cup') || name.includes('origins')) return GUIDELINES_DATA.brewers;
+  if (name.includes('latte art'))                                return GUIDELINES_DATA.latte;
+  return null;
+}
+
+const guidelinesOverlay  = document.getElementById('guidelines-overlay');
+const guidelinesGallery  = document.getElementById('guidelines-gallery');
+const guidelinesClose    = document.getElementById('guidelines-close');
+const guidelinesCloseBtn = document.getElementById('guidelines-close-btn');
+const guidelinesDownload = document.getElementById('guidelines-download');
+
+function openGuidelines(eventId) {
+  const ev = eventsData.find(e => e.id === eventId);
+  if (!ev) return;
+  const data = resolveGuidelinesData(ev);
+  if (!data) return;
+
+  document.getElementById('guidelines-badge').textContent = ev.category + ' Guidelines';
+  document.getElementById('guidelines-title').textContent = ev.name;
+  guidelinesDownload.href = data.pdf;
+
+  guidelinesGallery.innerHTML = data.images.map((src, i) =>
+    `<img src="${src}" class="guidelines-gallery-img" alt="Guidelines page ${i + 1}" loading="lazy" />`
+  ).join('');
+
+  guidelinesGallery.scrollTop = 0;
+  guidelinesOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGuidelines() {
+  guidelinesOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { guidelinesGallery.innerHTML = ''; }, 300);
+}
+
+guidelinesClose.addEventListener('click', closeGuidelines);
+guidelinesCloseBtn.addEventListener('click', closeGuidelines);
+guidelinesOverlay.addEventListener('click', (e) => {
+  if (e.target === guidelinesOverlay) closeGuidelines();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && guidelinesOverlay.classList.contains('open')) closeGuidelines();
+});
+
+// ─────────────────────────────────────────────────────────
+//  Bundle details modal
+// ─────────────────────────────────────────────────────────
+const bundleModalBackdrop = document.getElementById('bundle-modal-backdrop');
+const bundleModalClose    = document.getElementById('bundle-modal-close');
+
+function openBundleDetailsModal(eventId) {
+  const ev = eventsData.find(e => e.id === eventId);
+  if (!ev) return;
+
+  const compInclusions = [
+    { img: '/register/assets/img/icon-MEAL.svg',  text: '1 Meal' },
+    { img: '/register/assets/img/icon-SNACK.svg', text: '1 Snack' },
+    { img: '/register/assets/img/icon-KIT.svg',   text: 'Participants Kit (Bag, Cupping Spoon, T-shirt, Small Bukidnon Coffee Festival Token)' },
+    { img: '/register/assets/img/icon-CERT.svg',  text: 'Certificate' },
+  ];
+  const workshopInclusions = [
+    { img: '/register/assets/img/icon-KIT.svg',  text: 'Workshop Materials' },
+    { img: '/register/assets/img/icon-CERT.svg', text: 'Certificate of Completion' },
+  ];
+
+  const components = ev.bundle_components || [];
+
+  const includedEventsHTML = components.map(comp => `
+    <li class="inclusion-item">
+      <span class="inclusion-icon inclusion-icon-bundle">
+        <img src="/register/assets/img/${comp.category === 'Competition' ? 'icon-CERT' : 'icon-KIT'}.svg" alt="" aria-hidden="true" class="inclusion-svg" />
+      </span>
+      <span class="inclusion-text">${esc(comp.name)}</span>
+    </li>`).join('');
+
+  const allInclusions = [];
+  components.forEach(comp => {
+    const base = comp.category === 'Competition' ? compInclusions : workshopInclusions;
+    base.forEach(inc => {
+      allInclusions.push({ img: inc.img, text: `${inc.text} (${esc(comp.name.split(':')[0].trim())})` });
+    });
+  });
+  const whatYouGetHTML = allInclusions.map(inc => `
+    <li class="inclusion-item">
+      <span class="inclusion-icon inclusion-icon-bundle">
+        <img src="${inc.img}" alt="" aria-hidden="true" class="inclusion-svg" />
+      </span>
+      <span class="inclusion-text">${inc.text}</span>
+    </li>`).join('');
+
+  document.getElementById('bundle-modal-body').innerHTML = `
+    <div class="bundle-modal-header">
+      <span class="badge badge-bundle">Bundle</span>
+      <h3 id="bundle-modal-title">${esc(ev.name)}</h3>
+      <p class="bundle-modal-price">&#x20B1;${ev.price.toLocaleString()} / bundle</p>
+    </div>
+    ${components.length ? `
+    <div class="bundle-modal-section">
+      <div class="bundle-modal-section-label">Included Events</div>
+      <ul class="inclusions-list">${includedEventsHTML}</ul>
+    </div>` : ''}
+    ${allInclusions.length ? `
+    <div class="bundle-modal-section">
+      <div class="bundle-modal-section-label">What You Get</div>
+      <ul class="inclusions-list">${whatYouGetHTML}</ul>
+    </div>` : ''}
+  `;
+
+  bundleModalBackdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBundleDetailsModal() {
+  bundleModalBackdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+bundleModalClose.addEventListener('click', closeBundleDetailsModal);
+bundleModalBackdrop.addEventListener('click', (e) => {
+  if (e.target === bundleModalBackdrop) closeBundleDetailsModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && bundleModalBackdrop.classList.contains('open')) closeBundleDetailsModal();
+});
+
+// ─────────────────────────────────────────────────────────
+//  Modal logic
+// ─────────────────────────────────────────────────────────
+const overlay   = document.getElementById('booking-overlay');
+const btnClose  = document.getElementById('modal-close');
+const btnReview = document.getElementById('btn-to-review');
+const btnBack   = document.getElementById('btn-back');
+const btnPay    = document.getElementById('btn-pay');
+
+function openModal(eventId) {
+  currentEvent = eventsData.find(e => e.id === eventId);
+  if (!currentEvent) return;
+  if ((currentEvent.available_slots || 0) <= 0) {
+    showToast('This event is fully booked. Please choose another session.', 'error');
+    return;
+  }
+
+  currentSlots = 1;
+  resetModal();
+
+  document.getElementById('modal-badge').textContent = currentEvent.category;
+  document.getElementById('modal-badge').className = 'modal-event-badge label badge ' +
+    (currentEvent.category === 'Workshop' ? 'badge-workshop' : 'badge-competition');
+  document.getElementById('modal-title').textContent = currentEvent.name;
+  document.getElementById('modal-meta').textContent   =
+    `${currentEvent.date} · ${currentEvent.time} · ₱${currentEvent.price.toLocaleString()} per slot`;
+  const visual = resolveEventVisual(currentEvent);
+  document.getElementById('modal-image').src = visual.src;
+  document.getElementById('modal-image').style.objectPosition = visual.position;
+  document.getElementById('modal-image').alt = currentEvent.name;
+  document.getElementById('modal-cover-category').textContent = currentEvent.category;
+  document.getElementById('modal-cover-day').textContent = `Day ${currentEvent.day}`;
+  updateSlotsUI();
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('field-name').focus();
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  resetModal();
+}
+
+function resetModal() {
+  goToStep(1);
+  document.getElementById('form-alert').classList.remove('show');
+  document.getElementById('form-alert').textContent = '';
+  ['name','email','phone'].forEach(clearError);
+  document.getElementById('field-name').value  = '';
+  document.getElementById('field-email').value = '';
+  document.getElementById('field-phone').value = '';
+  currentSlots = 1;
+  updateSlotsUI();
+  document.getElementById('modal-loading').classList.remove('show');
+}
+
+function goToStep(n) {
+  document.getElementById('modal-step-1').style.display = n === 1 ? '' : 'none';
+  document.getElementById('modal-step-2').style.display = n === 2 ? '' : 'none';
+  document.getElementById('footer-step-1').style.display = n === 1 ? '' : 'none';
+  document.getElementById('footer-step-2').style.display = n === 2 ? '' : 'none';
+  document.getElementById('step-1-dot').className = 'step' + (n === 1 ? ' active' : ' done');
+  document.getElementById('step-2-dot').className = 'step' + (n === 2 ? ' active' : '');
+}
+
+function updateSlotsUI() {
+  if (!currentEvent) return;
+  document.getElementById('slots-display').textContent = currentSlots;
+  document.getElementById('slots-hint').textContent    =
+    currentEvent.available_slots + ' slot(s) available · max 5 per booking';
+  document.getElementById('slots-minus').disabled = currentSlots <= 1;
+  document.getElementById('slots-plus').disabled  = currentSlots >= Math.min(5, currentEvent.available_slots);
+}
+
+document.getElementById('slots-minus').addEventListener('click', () => {
+  if (currentSlots > 1) { currentSlots--; updateSlotsUI(); }
+});
+document.getElementById('slots-plus').addEventListener('click', () => {
+  if (currentSlots < Math.min(5, currentEvent?.available_slots || 1)) { currentSlots++; updateSlotsUI(); }
+});
+
+// Close modal
+btnClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── Validation helpers ─────────────────────────────────
+function setError(field, msg)  {
+  document.getElementById('field-' + field).classList.add('error');
+  const el = document.getElementById('err-' + field);
+  if (msg) el.textContent = msg;
+  el.classList.add('show');
+}
+function clearError(field) {
+  document.getElementById('field-' + field).classList.remove('error');
+  document.getElementById('err-' + field).classList.remove('show');
+}
+
+function validateStep1() {
+  let valid = true;
+  const name  = document.getElementById('field-name').value.trim();
+  const email = document.getElementById('field-email').value.trim();
+  const phone = document.getElementById('field-phone').value.trim();
+
+  if (!name || name.length < 2) { setError('name', 'Please enter your full name.'); valid = false; }
+  else clearError('name');
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('email', 'Please enter a valid email address.'); valid = false; }
+  else clearError('email');
+
+  if (!phone || !/^[+\d][\d\s\-()]{6,19}$/.test(phone)) { setError('phone', 'Please enter a valid phone number.'); valid = false; }
+  else clearError('phone');
+
+  return valid;
+}
+
+// Review step
+btnReview.addEventListener('click', () => {
+  if (!validateStep1()) return;
+  const name  = document.getElementById('field-name').value.trim();
+  const email = document.getElementById('field-email').value.trim();
+  const phone = document.getElementById('field-phone').value.trim();
+
+  document.getElementById('review-event').textContent    = currentEvent.name;
+  document.getElementById('review-datetime').textContent = `${currentEvent.date} · ${currentEvent.time}`;
+  document.getElementById('review-name').textContent     = name;
+  document.getElementById('review-email').textContent    = email;
+  document.getElementById('review-phone').textContent    = phone;
+  document.getElementById('review-slots').textContent    = currentSlots + ` × ₱${currentEvent.price.toLocaleString()}`;
+  document.getElementById('review-total').textContent    = `₱${(currentEvent.price * currentSlots).toLocaleString()}`;
+
+  goToStep(2);
+});
+
+btnBack.addEventListener('click', () => goToStep(1));
+
+// Payment submission
+btnPay.addEventListener('click', async () => {
+  btnPay.disabled = true;
+  document.getElementById('modal-loading').classList.add('show');
+
+  const body = {
+    event_id:      currentEvent.id,
+    attendee_name: document.getElementById('field-name').value.trim(),
+    email:         document.getElementById('field-email').value.trim(),
+    phone:         document.getElementById('field-phone').value.trim(),
+    slots:         currentSlots
+  };
+
+  try {
+    const res  = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+
+    // Redirect to Xendit payment page
+    window.location.href = data.payment_url;
+  } catch (err) {
+    document.getElementById('modal-loading').classList.remove('show');
+    btnPay.disabled = false;
+    goToStep(1);
+    const alertEl = document.getElementById('form-alert');
+    alertEl.textContent = err.message;
+    alertEl.classList.add('show');
+  }
+});
+
+// ─────────────────────────────────────────────────────────
+//  Init
+// ─────────────────────────────────────────────────────────
+syncNavScrollBrand();
+loadEvents();
+</script>
+</body>
+</html>

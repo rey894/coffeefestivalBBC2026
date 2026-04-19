@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Confirmed · Seagreens BCF 2026</title>
+  <link rel="icon" type="image/png" href="/assets/img/transparent-bcf-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    :root {
+      --forest: #194c2a; --teal: #26625f; --sage: #48b24e;
+      --mint: #8adfa2; --cream: #faf7e8; --amber: #ee7437; --white: #fff;
+      --charcoal: #1a2a1a; --muted: #647177;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(138,223,162,0.22), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(116,223,238,0.18), transparent 42%),
+        var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .label { font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; }
+
+    header {
+      background: rgba(25,76,42,0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header img { height: 32px; }
+    header span { font-family: 'Josefin Sans', sans-serif; color: rgba(255,255,255,0.85); font-size: 0.9rem; letter-spacing: 0.1em; }
+
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 48px 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(25,76,42,0.12);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 24px 70px rgba(25,76,42,0.16);
+      text-align: center;
+    }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--sage), var(--mint));
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+      font-size: 2.2rem; box-shadow: 0 8px 24px rgba(72,178,78,0.3);
+    }
+    h1 { font-size: 2.2rem; color: var(--forest); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 32px; font-size: 1rem; }
+
+    .ticket {
+      background: var(--cream); border-radius: 16px; padding: 24px; margin: 0 0 28px;
+      border: 1px solid rgba(25,76,42,0.1); text-align: left;
+      position: relative; overflow: hidden;
+    }
+    .ticket::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--forest), var(--sage), var(--mint));
+    }
+    .ticket-ref {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; color: var(--muted);
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .ticket-ref-value {
+      font-size: 1.5rem; font-family: 'Playfair Display', serif; color: var(--forest);
+      font-weight: 700; letter-spacing: 0.05em; margin-bottom: 20px;
+    }
+    .ticket-row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid rgba(25,76,42,0.07); font-size: 0.88rem;
+    }
+    .ticket-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ticket-key { color: var(--muted); }
+    .ticket-val { color: var(--charcoal); font-weight: 500; text-align: right; max-width: 58%; }
+
+    .qr-container { margin: 20px 0 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .qr-container img { border-radius: 8px; border: 3px solid var(--white); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    .qr-label { font-size: 0.73rem; color: var(--muted); font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.1em; }
+
+    .email-note {
+      background: rgba(72,178,78,0.08); border: 1px solid rgba(72,178,78,0.2);
+      border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; color: #2d6a3f;
+      margin-bottom: 28px;
+    }
+    .status-note {
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .status-note.show { display: block; }
+    .status-info {
+      background: #ebf8ff;
+      border: 1px solid #bee3f8;
+      color: #2b6cb0;
+    }
+    .status-success {
+      background: #f0fff4;
+      border: 1px solid #c6f6d5;
+      color: #276749;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px; border-radius: 50px; font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.22s; text-transform: uppercase; text-decoration: none;
+    }
+    .btn-primary { background: var(--amber); color: var(--white); border-color: var(--amber); }
+    .btn-primary:hover { background: #d4612a; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(238,116,55,0.35); }
+    .btn-outline { background: transparent; color: var(--forest); border-color: var(--forest); }
+    .btn-outline:hover { background: var(--forest); color: var(--white); transform: translateY(-2px); }
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    footer { background: var(--forest); text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 16px; gap: 10px; }
+      header span { font-size: 0.78rem; letter-spacing: 0.06em; }
+      main { padding: 28px 14px; }
+      .ticket-val { max-width: 62%; word-break: break-word; }
+      .btn { width: 100%; }
+      .btn-row { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .card { padding: 32px 20px; }
+      h1 { font-size: 1.8rem; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff !important; }
+      header, footer { break-inside: avoid; }
+      main { padding: 0; }
+      .card {
+        box-shadow: none;
+        border: 1px solid #d7e3d7;
+        max-width: 100%;
+        margin: 0;
+      }
+      .btn-row { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/assets/img/BCF.webp" alt="Bukidnon Coffee Festival Logo" onerror="this.style.display='none'" />
+    <span>Bukidnon Coffee Festival 2026</span>
+  </header>
+
+  <main>
+    <div class="card" id="booking-card">
+      <div class="success-icon">✓</div>
+      <h1>Registration Confirmed!</h1>
+      <p class="subtitle">Your slot has been reserved. See you at the festival!</p>
+
+      <div id="ticket-section">
+        <!-- Loaded dynamically -->
+        <div style="text-align:center;padding:32px;color:var(--muted);" id="loading-msg">Loading your booking details…</div>
+      </div>
+
+      <div class="status-note" id="status-note"></div>
+
+      <div class="email-note" id="email-note" style="display:none">
+        📧 A confirmation email has been sent to <strong id="email-sent-to"></strong>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-check-status" style="display:none">✔ Check Payment Status</button>
+        <button class="btn btn-primary" id="btn-print-ticket">🖨 Print Ticket (Save PDF)</button>
+        <a href="/" class="btn btn-outline">← Back to Events</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 Seagreens · Bukidnon Coffee Festival</footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const ref    = params.get('ref');
+    let pollTimer = null;
+
+    function setStatusNote(message, type) {
+      const el = document.getElementById('status-note');
+      el.className = 'status-note show ' + (type || 'status-info');
+      el.textContent = message;
+    }
+
+    function clearStatusNote() {
+      const el = document.getElementById('status-note');
+      el.className = 'status-note';
+      el.textContent = '';
+    }
+
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    async function loadBooking() {
+      if (!ref) {
+        document.getElementById('loading-msg').textContent = 'No booking reference found.';
+        return;
+      }
+      try {
+        const res  = await fetch('/api/bookings/' + ref + '/refresh');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        const b = data.booking;
+        renderTicket(b);
+      } catch (e) {
+        document.getElementById('loading-msg').textContent = 'Could not load booking. Check your reference: ' + ref;
+      }
+    }
+
+    function renderTicket(b) {
+      const qrData = encodeURIComponent(`BCF-${b.booking_ref}`);
+      const qrUrl  = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${qrData}`;
+      const statusColor = b.payment_status === 'paid' ? '#276749' : '#a04010';
+      const statusLabel = b.payment_status === 'paid'
+        ? '✅ Payment Confirmed'
+        : b.payment_status === 'pending' ? '⏳ Awaiting Payment' : '❌ ' + b.payment_status;
+      const checkBtn = document.getElementById('btn-check-status');
+
+      document.getElementById('ticket-section').innerHTML = `
+        <div class="ticket">
+          <div class="ticket-ref">Booking Reference</div>
+          <div class="ticket-ref-value">${b.booking_ref}</div>
+          <div class="ticket-row">
+            <span class="ticket-key">Event</span>
+            <span class="ticket-val">${b.event_name}</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Date</span>
+            <span class="ticket-val">${b.event_date} · ${b.event_time}</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Attendee</span>
+            <span class="ticket-val">${b.attendee_name}</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Slots</span>
+            <span class="ticket-val">${b.slots}</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Total Paid</span>
+            <span class="ticket-val">₱${Number(b.total_amount).toLocaleString()}</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-key">Status</span>
+            <span class="ticket-val" style="color:${statusColor};font-weight:600">${statusLabel}</span>
+          </div>
+          <div class="qr-container">
+            <img src="${qrUrl}" alt="QR Code" width="140" height="140" />
+            <span class="qr-label">Show this QR at the event entrance</span>
+          </div>
+        </div>`;
+
+      document.getElementById('email-note').style.display = 'block';
+      document.getElementById('email-sent-to').textContent = b.email;
+
+      if (b.payment_status === 'pending') {
+        setStatusNote('Payment is still pending. You have a 30-minute payment window from booking time. Complete payment in Xendit, then click Check Payment Status. This page also checks automatically every 5 seconds.', 'status-info');
+        document.querySelector('.success-icon').textContent = '⏳';
+        document.querySelector('h1').textContent = 'Almost There!';
+        document.querySelector('.subtitle').textContent = 'Complete your payment within 30 minutes to confirm your slot.';
+        checkBtn.style.display = 'inline-flex';
+
+        if (b.xendit_payment_url) {
+          let payBtn = document.getElementById('btn-complete-payment');
+          if (!payBtn) {
+            payBtn = document.createElement('a');
+            payBtn.id = 'btn-complete-payment';
+            payBtn.className = 'btn btn-primary';
+            payBtn.style.marginBottom = '16px';
+            payBtn.textContent = '💳 Complete Payment';
+            document.querySelector('.btn-row').prepend(payBtn);
+          }
+          payBtn.href = b.xendit_payment_url;
+        }
+
+        if (!pollTimer) {
+          pollTimer = setInterval(checkPaymentStatus, 5000);
+        }
+      } else if (b.payment_status === 'paid') {
+        stopPolling();
+        checkBtn.style.display = 'none';
+        const payBtn = document.getElementById('btn-complete-payment');
+        if (payBtn) payBtn.remove();
+        setStatusNote('Payment successful. Your ticket is now confirmed.', 'status-success');
+        document.querySelector('.success-icon').textContent = '✓';
+        document.querySelector('h1').textContent = 'Registration Confirmed!';
+        document.querySelector('.subtitle').textContent = 'Your slot has been reserved. See you at the festival!';
+      } else {
+        stopPolling();
+        checkBtn.style.display = 'none';
+        const payBtn = document.getElementById('btn-complete-payment');
+        if (payBtn) payBtn.remove();
+        if (b.payment_status === 'expired') {
+          setStatusNote('Payment window expired after 30 minutes. Please create a new booking to continue.', 'status-info');
+          document.querySelector('.success-icon').textContent = '⌛';
+          document.querySelector('h1').textContent = 'Payment Window Expired';
+          document.querySelector('.subtitle').textContent = 'The pending payment timed out after 30 minutes.';
+        } else {
+          setStatusNote('Payment is not successful yet. You may retry from your payment link if available.', 'status-info');
+        }
+      }
+    }
+
+    async function checkPaymentStatus() {
+      if (!ref) return;
+      const checkBtn = document.getElementById('btn-check-status');
+      const oldText = checkBtn.textContent;
+      checkBtn.textContent = 'Checking...';
+      checkBtn.disabled = true;
+      try {
+        const res = await fetch('/api/bookings/' + ref + '/refresh');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Unable to check payment');
+        renderTicket(data.booking);
+      } catch {
+        setStatusNote('Could not check payment right now. Please try again.', 'status-info');
+      } finally {
+        checkBtn.textContent = oldText;
+        checkBtn.disabled = false;
+      }
+    }
+
+    function printTicketAsPdf() {
+      // Stop background polling while user is in print dialog.
+      stopPolling();
+      clearStatusNote();
+
+      // Let UI settle so latest ticket content is captured in print output.
+      window.requestAnimationFrame(() => {
+        window.print();
+      });
+    }
+
+    document.getElementById('btn-check-status').addEventListener('click', checkPaymentStatus);
+    document.getElementById('btn-print-ticket').addEventListener('click', printTicketAsPdf);
+
+    loadBooking();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "bukidnon-coffee-festival",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "cd bukidnon && npm run dev",
+    "build:frontend": "cd bukidnon && npm run build",
+    "start": "cd seagreen && node server.js",
+    "install:all": "cd seagreen && npm install && cd ../bukidnon && npm install"
+  }
+}

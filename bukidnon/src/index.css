@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .sea-green-poster-copy {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+  }
+}

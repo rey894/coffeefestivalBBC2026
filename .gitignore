@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+*.env
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+/tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Frontend build cache (source maps only — keep out/ for deployment)
+bukidnon/out/assets/*.map

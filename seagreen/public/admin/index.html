@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Seagreens BCF Ticketing</title>
+  <link rel="icon" type="image/png" href="/register/assets/img/transparent-bcf-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" /></noscript>
+  <style>
+    :root {
+      --forest: #194c2a; --teal: #26625f; --sage: #48b24e; --mint: #8adfa2;
+      --cream: #faf7e8; --amber: #ee7437; --sky: #74dfee;
+      --white: #fff; --charcoal: #1a2a1a; --muted: #647177;
+      --sidebar-w: 240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 8% 14%, rgba(72,178,78,0.16), transparent 35%),
+        radial-gradient(circle at 88% 20%, rgba(116,223,238,0.14), transparent 36%),
+        #eef3ef;
+      color: var(--charcoal);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── LOGIN OVERLAY ─── */
+    #login-overlay {
+      position: fixed; inset: 0; background: linear-gradient(135deg, var(--forest), var(--teal));
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 24px;
+    }
+    #login-overlay.hidden { display: none; }
+    .login-card {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    }
+    .login-card img { height: 48px; margin-bottom: 20px; }
+    .login-card h2 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 4px; font-size: 1.6rem; }
+    .login-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 24px; }
+    .login-field { margin-bottom: 16px; }
+    .login-label { display: block; font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .login-input {
+      width: 100%; padding: 11px 14px; border: 1.5px solid rgba(25,76,42,0.15); border-radius: 8px;
+      font-size: 0.95rem; color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s;
+    }
+    .login-input:focus { border-color: var(--sage); background: var(--white); }
+    .login-btn {
+      width: 100%; padding: 12px; background: var(--forest); color: var(--white); border: none;
+      border-radius: 8px; font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer; transition: background 0.2s; margin-top: 4px;
+    }
+    .login-btn:hover { background: var(--teal); }
+    .login-error { color: #c53030; font-size: 0.82rem; margin-top: 8px; display: none; }
+    .login-error.show { display: block; }
+
+    /* ── SIDEBAR ─── */
+    #sidebar {
+      width: var(--sidebar-w); background: var(--forest); position: fixed; top: 0; bottom: 0; left: 0;
+      display: flex; flex-direction: column; padding: 0; z-index: 100; overflow-y: auto;
+    }
+    .sidebar-brand {
+      padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .sidebar-brand img { height: 32px; }
+    .sidebar-brand-text { color: var(--white); font-family: 'Josefin Sans', sans-serif; font-size: 0.82rem; letter-spacing: 0.1em; }
+    .sidebar-nav { padding: 16px 12px; flex: 1; }
+    .nav-section-label {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); padding: 0 8px; margin: 16px 0 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+      color: rgba(255,255,255,0.7); font-size: 0.88rem; cursor: pointer; transition: all 0.18s;
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+    .nav-item.active { background: rgba(255,255,255,0.12); color: var(--white); }
+    .nav-icon { font-size: 1.1rem; width: 20px; text-align: center; }
+    .sidebar-footer { padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .logout-btn {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      color: rgba(255,255,255,0.5); font-size: 0.85rem; cursor: pointer; border: none; background: none;
+      border-radius: 8px; width: 100%; transition: all 0.18s;
+    }
+    .logout-btn:hover { background: rgba(255,0,0,0.1); color: #fc8181; }
+
+    /* ── MAIN CONTENT ─── */
+    #main-content {
+      margin-left: var(--sidebar-w); flex: 1; min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    .topbar {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      padding: 16px 32px;
+      border-bottom: 1px solid rgba(25,76,42,0.08);
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50;
+    }
+    .topbar-title { font-size: 1.15rem; font-weight: 600; color: var(--charcoal); }
+    .topbar-date { font-size: 0.82rem; color: var(--muted); }
+    .content { padding: 32px; flex: 1; }
+
+    /* ── PANELS ─── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ── STAT CARDS ─── */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .stat-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(25,76,42,0.1);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(25,76,42,0.08);
+    }
+    .stat-label { font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: var(--charcoal); line-height: 1; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+    .stat-card.green .stat-value { color: var(--teal); }
+    .stat-card.amber .stat-value { color: var(--amber); }
+    .stat-card.sage  .stat-value { color: var(--sage); }
+
+    .settings-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(25,76,42,0.1);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 26px rgba(25,76,42,0.08);
+      margin-bottom: 24px;
+    }
+    .settings-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .settings-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid rgba(25,76,42,0.14);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--charcoal);
+      outline: none;
+      font-size: 0.88rem;
+    }
+    .settings-input:focus { border-color: var(--sage); }
+    .settings-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 768px) {
+      .settings-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── EVENTS OVERVIEW ─── */
+    .events-overview { display: grid; gap: 16px; }
+    .event-overview-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(25,76,42,0.09);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 26px rgba(25,76,42,0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 16px; align-items: center;
+    }
+    .ev-name { font-weight: 600; color: var(--charcoal); }
+    .ev-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .ev-stat-val { font-size: 1.3rem; font-weight: 700; color: var(--forest); }
+    .ev-stat-lbl { font-size: 0.72rem; color: var(--muted); font-family: 'Josefin Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+    .progress-wrap { }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .progress-bar { height: 8px; background: rgba(25,76,42,0.1); border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sage); border-radius: 4px; transition: width 0.4s; }
+    .progress-fill.urgent { background: var(--amber); }
+    .progress-fill.full   { background: #e53e3e; }
+    .price-edit-wrap { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+    .price-input {
+      width: 120px;
+      padding: 7px 10px;
+      border: 1.5px solid rgba(25,76,42,0.16);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--charcoal);
+      background: #fff;
+      outline: none;
+    }
+    .price-input:focus { border-color: var(--sage); }
+    .save-price-btn {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--forest);
+      color: #fff;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .save-price-btn:hover { background: var(--teal); }
+    @media (max-width: 900px) { .event-overview-card { grid-template-columns: 1fr 1fr; } }
+
+    /* ── TABLE ─── */
+    .table-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(25,76,42,0.1);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(25,76,42,0.08);
+      overflow: hidden;
+    }
+    .table-toolbar { padding: 20px 24px; border-bottom: 1px solid rgba(25,76,42,0.07); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .filter-select, .search-input {
+      padding: 8px 14px; border: 1.5px solid rgba(25,76,42,0.12); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.86rem; background: var(--cream); color: var(--charcoal); outline: none;
+    }
+    .filter-select:focus, .search-input:focus { border-color: var(--sage); }
+    .search-input { flex: 1; min-width: 200px; }
+    .btn-sm {
+      padding: 8px 18px; border-radius: 8px; font-family: 'Josefin Sans', sans-serif; font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.2s;
+    }
+    .btn-forest { background: var(--forest); color: var(--white); }
+    .btn-forest:hover { background: var(--teal); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    thead th { text-align: left; padding: 12px 16px; font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(25,76,42,0.07); background: rgba(25,76,42,0.02); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid rgba(25,76,42,0.05); transition: background 0.15s; }
+    tbody tr:hover { background: rgba(25,76,42,0.03); }
+    tbody td { padding: 14px 16px; color: var(--charcoal); vertical-align: middle; }
+    .ref-code { font-family: 'Josefin Sans', sans-serif; font-weight: 600; letter-spacing: 0.05em; color: var(--forest); font-size: 0.82rem; }
+    .status-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 0.7rem;
+      font-family: 'Josefin Sans', sans-serif; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .status-paid      { background: #f0fff4; color: #276749; border: 1px solid #c6f6d5; }
+    .status-pending   { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .status-expired   { background: #f7fafc; color: #718096; border: 1px solid #e2e8f0; }
+    .status-cancelled { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+    .status-failed    { background: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }
+    .action-btn {
+      padding: 5px 12px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; border: none;
+      font-family: 'Josefin Sans', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(25,76,42,0.07); color: var(--forest); transition: all 0.18s;
+    }
+    .action-btn:hover { background: var(--forest); color: var(--white); }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn.cancel { background: rgba(229,62,62,0.07); color: #c53030; }
+    .action-btn.cancel:hover { background: #c53030; color: var(--white); }
+    .table-empty { text-align: center; padding: 48px; color: var(--muted); }
+    .table-footer { padding: 14px 24px; border-top: 1px solid rgba(25,76,42,0.07); font-size: 0.8rem; color: var(--muted); }
+    .loading-spinner {
+      width: 28px; height: 28px; border: 3px solid rgba(25,76,42,0.1);
+      border-top-color: var(--forest); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 48px auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--charcoal); color: var(--white);
+      padding: 12px 20px; border-radius: 10px; font-size: 0.85rem; z-index: 999;
+      opacity: 0; transform: translateY(8px); transition: all 0.25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .toast.success { background: var(--teal); }
+    .toast.error   { background: #c53030; }
+
+    @media (max-width: 768px) {
+      #sidebar { width: 64px; }
+      .sidebar-brand-text, .nav-item span, .sidebar-footer .logout-btn span { display: none; }
+      #main-content { margin-left: 64px; }
+      .content { padding: 20px 16px; }
+      .topbar {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .topbar-title { font-size: 1rem; }
+      .topbar-date { width: 100%; font-size: 0.76rem; }
+      .table-toolbar > * { width: 100%; }
+      .search-input { min-width: 0; }
+      .price-edit-wrap { justify-content: flex-start; flex-wrap: wrap; }
+      .price-input { width: 100%; max-width: 180px; }
+      .table-footer { padding: 12px 14px; }
+    }
+    @media (max-width: 480px) {
+      #sidebar { width: 56px; }
+      #main-content { margin-left: 56px; }
+      .sidebar-brand { padding: 16px 10px; justify-content: center; }
+      .sidebar-brand img { height: 26px; }
+      .sidebar-nav { padding: 12px 8px; }
+      .nav-item { justify-content: center; padding: 10px 8px; }
+      .content { padding: 14px 10px; }
+      .login-card { padding: 26px 18px; }
+      .event-overview-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN OVERLAY ─────────────────────────────────── -->
+<div id="login-overlay">
+  <div class="login-card">
+    <img src="/register/assets/img/transparent-bcf-logo.webp" alt="Bukidnon Coffee Festival Logo" onerror="this.style.display='none'" />
+    <h2>Admin Login</h2>
+    <p>Bukidnon Coffee Festival — Ticketing Dashboard</p>
+    <div class="login-field">
+      <label class="login-label" for="l-user">Username</label>
+      <input type="text" id="l-user" class="login-input" placeholder="admin" autocomplete="username" />
+    </div>
+    <div class="login-field">
+      <label class="login-label" for="l-pass">Password</label>
+      <input type="password" id="l-pass" class="login-input" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+    <div class="login-error" id="login-error">Invalid username or password.</div>
+    <button class="login-btn" id="login-btn" type="button">Sign In</button>
+  </div>
+</div>
+
+<!-- ── SIDEBAR ────────────────────────────────────────── -->
+<aside id="sidebar">
+  <div class="sidebar-brand">
+    <img src="/register/assets/img/transparent-bcf-logo.webp" alt="Bukidnon Coffee Festival Logo" onerror="this.style.display='none'" />
+    <span class="sidebar-brand-text">BCF Admin</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <button class="nav-item active" data-panel="dashboard">
+      <span class="nav-icon">📊</span><span>Dashboard</span>
+    </button>
+    <div class="nav-section-label">Management</div>
+    <button class="nav-item" data-panel="bookings">
+      <span class="nav-icon">🎟</span><span>Bookings</span>
+    </button>
+    <button class="nav-item" data-panel="events">
+      <span class="nav-icon">📅</span><span>Events</span>
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="logout-btn" id="logout-btn">
+      <span class="nav-icon">↩</span><span>Logout</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ── MAIN ───────────────────────────────────────────── -->
+<div id="main-content">
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard</div>
+    <div class="topbar-date" id="topbar-date"></div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD PANEL -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="settings-card">
+        <div class="settings-title">Xendit API Configuration</div>
+        <div class="settings-row">
+          <input id="xendit-key-input" class="settings-input" type="password" placeholder="Enter new Xendit Secret Key (xnd_...)" autocomplete="off" />
+          <button class="btn-sm" id="toggle-xendit-key" style="background:rgba(25,76,42,0.08);color:var(--forest)">Show</button>
+          <button class="btn-sm btn-forest" id="save-xendit-key">Save Key</button>
+        </div>
+        <div class="settings-note" id="xendit-key-status">Checking Xendit key status...</div>
+      </div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="loading-spinner"></div>
+      </div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--forest);margin-bottom:16px;font-size:1.3rem;">Events Overview</h3>
+      <div class="events-overview" id="events-overview">
+        <div class="loading-spinner"></div>
+      </div>
+      <h3 style="font-family:'Playfair Display',serif;color:#92400e;margin:24px 0 16px;font-size:1.3rem;">Bundle Bookings</h3>
+      <div id="bundle-bookings-list">
+        <p class="table-empty">Loading…</p>
+      </div>
+    </div>
+
+    <!-- BOOKINGS PANEL -->
+    <div class="panel" id="panel-bookings">
+      <div class="table-card">
+        <div class="table-toolbar">
+          <input type="text" class="search-input" id="search-input" placeholder="Search by name, email, or ref…" />
+          <select class="filter-select" id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="paid">Paid</option>
+            <option value="pending">Pending</option>
+            <option value="expired">Expired</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="failed">Failed</option>
+          </select>
+          <select class="filter-select" id="filter-event">
+            <option value="">All Events</option>
+          </select>
+          <button class="btn-sm btn-forest" id="btn-search">Search</button>
+          <button class="btn-sm" style="background:rgba(25,76,42,0.08);color:var(--forest)" id="btn-export">Export CSV</button>
+        </div>
+        <div id="bookings-table-wrap">
+          <div class="loading-spinner"></div>
+        </div>
+        <div class="table-footer" id="table-footer"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS PANEL -->
+    <div class="panel" id="panel-events">
+      <div class="events-overview" id="events-detail-list">
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────
+//  Auth helpers
+// ─────────────────────────────────────────────────────────
+let authHeader = '';
+let currentAdminRole = 'admin';
+
+function getCredentials() { return sessionStorage.getItem('bcf_admin_auth') || ''; }
+function saveCredentials(user, pass) {
+  authHeader = 'Basic ' + btoa(user + ':' + pass);
+  sessionStorage.setItem('bcf_admin_auth', authHeader);
+}
+function clearCredentials() {
+  authHeader = ''; sessionStorage.removeItem('bcf_admin_auth');
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+async function apiGet(path) {
+  const r = await fetch(path, { headers: { Authorization: authHeader } });
+  if (r.status === 401) { showLogin(); throw new Error('Unauthorized'); }
+  return r.json();
+}
+async function apiPatch(path, body) {
+  const options = { method: 'PATCH', headers: { Authorization: authHeader } };
+  if (body) {
+    options.headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify(body);
+  }
+  const r = await fetch(path, options);
+  if (r.status === 401) { showLogin(); throw new Error('Unauthorized'); }
+  return r.json();
+}
+async function apiDelete(path) {
+  const r = await fetch(path, { method: 'DELETE', headers: { Authorization: authHeader } });
+  if (r.status === 401) { showLogin(); throw new Error('Unauthorized'); }
+  return r.json();
+}
+
+// ─────────────────────────────────────────────────────────
+//  Toast
+// ─────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─────────────────────────────────────────────────────────
+//  Login
+// ─────────────────────────────────────────────────────────
+function showLogin()  { document.getElementById('login-overlay').classList.remove('hidden'); }
+function hideLogin()  { document.getElementById('login-overlay').classList.add('hidden'); }
+
+document.getElementById('login-btn').addEventListener('click', async () => {
+  const user = document.getElementById('l-user').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  if (!user || !pass) return;
+
+  saveCredentials(user, pass);
+  const btn = document.getElementById('login-btn');
+  btn.textContent = 'Signing in…'; btn.disabled = true;
+
+  try {
+    const data = await apiGet('/api/admin/stats');
+    if (data.success) { hideLogin(); initApp(data); }
+    else throw new Error();
+  } catch {
+    clearCredentials();
+    document.getElementById('login-error').classList.add('show');
+    btn.textContent = 'Sign In'; btn.disabled = false;
+  }
+});
+document.getElementById('l-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('login-btn').click();
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  clearCredentials(); location.reload();
+});
+
+// ─────────────────────────────────────────────────────────
+//  Panel navigation
+// ─────────────────────────────────────────────────────────
+const panelTitles = { dashboard: 'Dashboard', bookings: 'Bookings', events: 'Events' };
+document.querySelectorAll('[data-panel]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.dataset.panel;
+    document.getElementById('panel-' + id).classList.add('active');
+    document.getElementById('topbar-title').textContent = panelTitles[id];
+    if (id === 'bookings') loadBookings();
+    if (id === 'events')   loadEventsDetail();
+  });
+});
+
+// ─────────────────────────────────────────────────────────
+//  Helpers
+// ─────────────────────────────────────────────────────────
+const peso = v => '₱' + Number(v).toLocaleString();
+const fmt  = ts => ts ? new Date(ts).toLocaleString('en-PH', { dateStyle:'medium', timeStyle:'short' }) : '—';
+
+function statusPill(s) {
+  return `<span class="status-pill status-${s}">${s}</span>`;
+}
+
+// ─────────────────────────────────────────────────────────
+//  Dashboard
+// ─────────────────────────────────────────────────────────
+async function initApp(data) {
+  currentAdminRole = data.admin?.role || 'admin';
+  document.getElementById('topbar-date').textContent =
+    new Date().toLocaleDateString('en-PH', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  if (currentAdminRole !== 'superadmin') {
+    document.getElementById('xendit-key-status').textContent += ' (Read-only: superadmin required to update)';
+  }
+
+  setupXenditSettings();
+  await loadXenditSettings();
+  renderStats(data.totals);
+  renderEventsOverview(data.events);
+  populateEventFilter(data.events);
+
+  renderBundleBookings(data.events || []);
+}
+
+function setupXenditSettings() {
+  const toggleBtn = document.getElementById('toggle-xendit-key');
+  const saveBtn   = document.getElementById('save-xendit-key');
+  const input     = document.getElementById('xendit-key-input');
+
+  toggleBtn.addEventListener('click', () => {
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+  });
+
+  saveBtn.addEventListener('click', async () => {
+    const key = input.value.trim();
+    if (!key) {
+      showToast('Enter a Xendit key first', 'error');
+      return;
+    }
+    if (!key.startsWith('xnd_')) {
+      showToast('Invalid key format. Must start with xnd_', 'error');
+      return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+    try {
+      const resp = await apiPatch('/api/admin/settings/xendit', { xendit_secret_key: key });
+      if (!resp.success) {
+        showToast(resp.error || 'Could not save key', 'error');
+      } else {
+        input.value = '';
+        showToast('Xendit API key saved', 'success');
+        await loadXenditSettings();
+      }
+    } catch {
+      showToast('Request failed while saving key', 'error');
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save Key';
+    }
+  });
+}
+
+async function loadXenditSettings() {
+  const status = document.getElementById('xendit-key-status');
+  try {
+    const data = await apiGet('/api/admin/settings/xendit');
+    if (!data.success) throw new Error();
+
+    if (data.configured) {
+      status.textContent = `Configured: ${data.masked} · Source: ${data.source} · Updated: ${data.updated_at || 'N/A'}`;
+      status.style.color = '#276749';
+    } else {
+      status.textContent = 'No Xendit key configured yet. Add one to enable payments.';
+      status.style.color = '#92400e';
+    }
+  } catch {
+    status.textContent = 'Unable to load Xendit key status.';
+    status.style.color = '#c53030';
+  }
+}
+
+function renderStats(t) {
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card green">
+      <div class="stat-label">Total Revenue</div>
+      <div class="stat-value">${peso(t.total_revenue)}</div>
+      <div class="stat-sub">From paid bookings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Paid Bookings</div>
+      <div class="stat-value">${t.total_paid_bookings}</div>
+      <div class="stat-sub">Confirmed tickets</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-label">Pending Payment</div>
+      <div class="stat-value">${t.total_pending}</div>
+      <div class="stat-sub">Awaiting completion</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Bookings</div>
+      <div class="stat-value">${t.total_bookings}</div>
+      <div class="stat-sub">All time</div>
+    </div>`;
+}
+
+function renderEventsOverview(events) {
+  document.getElementById('events-overview').innerHTML = events.map(e => {
+    const filled  = e.total_slots - e.available_slots;
+    const pct     = Math.round((filled / e.total_slots) * 100);
+    const cls     = pct >= 100 ? 'full' : pct >= 80 ? 'urgent' : '';
+    return `
+    <div class="event-overview-card">
+      <div>
+        <div class="ev-name">${esc(e.name)}</div>
+        <div class="ev-meta">${esc(e.date)} · ${esc(e.time)} · ${esc(e.category)}</div>
+      </div>
+      <div>
+        <div class="ev-stat-val">${e.stats.paid_bookings}</div>
+        <div class="ev-stat-lbl">Paid Bookings</div>
+      </div>
+      <div>
+        <div class="ev-stat-val">${peso(e.stats.revenue)}</div>
+        <div class="ev-stat-lbl">Revenue</div>
+      </div>
+      <div>
+        <div class="progress-label">
+          <span>${filled} / ${e.total_slots} slots</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill ${cls}" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted)">
+        ${e.available_slots === 0 ? '<span style="color:#e53e3e;font-weight:600">SOLD OUT</span>' : e.available_slots + ' left'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────────────────
+//  Bookings table
+// ─────────────────────────────────────────────────────────
+let bookingsData = [];
+
+function populateEventFilter(events) {
+  const sel = document.getElementById('filter-event');
+  events.forEach(e => {
+    const opt = document.createElement('option');
+    opt.value = e.id; opt.textContent = e.name;
+    sel.appendChild(opt);
+  });
+}
+
+async function loadBookings() {
+  const q       = document.getElementById('search-input').value.trim();
+  const status  = document.getElementById('filter-status').value;
+  const eventId = document.getElementById('filter-event').value;
+
+  document.getElementById('bookings-table-wrap').innerHTML = '<div class="loading-spinner"></div>';
+
+  const params = new URLSearchParams();
+  if (q)       params.set('q', q);
+  if (status)  params.set('status', status);
+  if (eventId) params.set('event_id', eventId);
+
+  try {
+    const data = await apiGet('/api/admin/bookings?' + params.toString());
+    bookingsData = data.bookings || [];
+    renderBookingsTable(bookingsData);
+  } catch (e) {
+    if (e.message !== 'Unauthorized') {
+      document.getElementById('bookings-table-wrap').innerHTML =
+        '<p class="table-empty">Failed to load bookings.</p>';
+    }
+  }
+}
+
+function renderBookingsTable(rows) {
+  document.getElementById('table-footer').textContent = `Showing ${rows.length} booking(s)`;
+  if (!rows.length) {
+    document.getElementById('bookings-table-wrap').innerHTML = '<p class="table-empty">No bookings found.</p>';
+    return;
+  }
+  document.getElementById('bookings-table-wrap').innerHTML = `
+    <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Ref</th><th>Event</th><th>Attendee</th><th>Email</th>
+          <th>Phone</th><th>Slots</th><th>Amount</th><th>Status</th>
+          <th>Booked</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(b => `
+          <tr>
+            <td><span class="ref-code">${esc(b.booking_ref)}</span></td>
+            <td style="max-width:180px;white-space:normal;font-size:0.82rem">${esc(b.event_name)}<br><span style="color:var(--muted);font-size:0.75rem">${esc(b.event_date)}</span></td>
+            <td>${esc(b.attendee_name)}</td>
+            <td style="font-size:0.82rem">${esc(b.email)}</td>
+            <td style="font-size:0.82rem">${esc(b.phone)}</td>
+            <td style="text-align:center">${b.slots}</td>
+            <td>${peso(b.total_amount)}</td>
+            <td>${statusPill(b.payment_status)}</td>
+            <td style="font-size:0.78rem;color:var(--muted)">${fmt(b.created_at)}</td>
+            <td>
+              ${currentAdminRole !== 'superadmin'
+                ? '<span style="font-size:0.75rem;color:var(--muted)">superadmin only</span>'
+                : `
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      ${b.payment_status !== 'cancelled' && b.payment_status !== 'expired'
+                        ? `<button type="button" class="action-btn cancel" data-action="cancel" data-ref="${b.booking_ref}">Cancel</button>`
+                        : ''}
+                      <button type="button" class="action-btn" data-action="delete" data-ref="${b.booking_ref}" style="background:rgba(229,62,62,0.09);color:#9b2c2c">Delete</button>
+                    </div>`}
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>`;
+}
+
+async function cancelBooking(ref) {
+  if (!confirm(`Cancel booking ${ref}? This will release the slot(s).`)) return;
+  try {
+    const data = await apiPatch('/api/admin/bookings/' + ref + '/cancel');
+    if (data.success) {
+      showToast('Booking cancelled: ' + ref, 'success');
+      loadBookings();
+    } else {
+      showToast(data.error || 'Could not cancel', 'error');
+    }
+  } catch {
+    showToast('Request failed', 'error');
+  }
+}
+
+async function deleteBooking(ref) {
+  if (!confirm(`Delete booking ${ref} permanently? This action cannot be undone.`)) return;
+  try {
+    const data = await apiDelete('/api/admin/bookings/' + ref);
+    if (data.success) {
+      showToast('Booking deleted: ' + ref, 'success');
+      loadBookings();
+    } else {
+      showToast(data.error || 'Could not delete', 'error');
+    }
+  } catch {
+    showToast('Request failed', 'error');
+  }
+}
+
+document.getElementById('bookings-table-wrap').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action][data-ref]');
+  if (!btn) return;
+
+  const { action, ref } = btn.dataset;
+  if (!ref) return;
+
+  if (action === 'cancel') {
+    cancelBooking(ref);
+  } else if (action === 'delete') {
+    deleteBooking(ref);
+  }
+});
+
+// Search handlers
+document.getElementById('btn-search').addEventListener('click', loadBookings);
+document.getElementById('search-input').addEventListener('keydown', e => { if (e.key === 'Enter') loadBookings(); });
+
+// ─────────────────────────────────────────────────────────
+//  Events detail panel (same as overview)
+// ─────────────────────────────────────────────────────────
+async function loadEventsDetail() {
+  document.getElementById('events-detail-list').innerHTML = '<div class="loading-spinner"></div>';
+  try {
+    const data = await apiGet('/api/admin/stats');
+    renderEventsEditor(data.events || []);
+  } catch {}
+}
+
+function renderEventsEditor(events) {
+  const container = document.getElementById('events-detail-list');
+  if (!events.length) {
+    container.innerHTML = '<p class="table-empty">No events found.</p>';
+    return;
+  }
+
+  container.innerHTML = events.map(e => {
+    const filled  = e.total_slots - e.available_slots;
+    const pct     = Math.round((filled / e.total_slots) * 100);
+    const cls     = pct >= 100 ? 'full' : pct >= 80 ? 'urgent' : '';
+
+    return `
+      <div class="event-overview-card">
+        <div>
+          <div class="ev-name">${esc(e.name)}</div>
+          <div class="ev-meta">${esc(e.date)} · ${esc(e.time)} · ${esc(e.category)}${e.category === 'Bundle' && e.bundle_components?.length ? ' — Includes: ' + e.bundle_components.map(c => esc(c.name.split(':')[0].trim())).join(' + ') : ''}</div>
+        </div>
+        <div>
+          <div class="ev-stat-val">${e.stats.paid_bookings}</div>
+          <div class="ev-stat-lbl">Paid Bookings</div>
+        </div>
+        <div>
+          <div class="ev-stat-val">${peso(e.stats.revenue)}</div>
+          <div class="ev-stat-lbl">Revenue</div>
+        </div>
+        <div>
+          <div class="progress-label">
+            <span>${filled} / ${e.total_slots} slots</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill ${cls}" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="price-edit-wrap" style="margin-bottom:6px;">
+            <input class="price-input" id="price-${e.id}" type="number" min="1" step="0.01" value="${Number(e.price)}" />
+            <button type="button" class="save-price-btn" data-action="save-price" data-event-id="${e.id}">Save</button>
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted);text-align:right;margin-top:2px;margin-bottom:8px;">Update ticket price (PHP)</div>
+          <div class="price-edit-wrap">
+            <input class="price-input" id="slots-${e.id}" type="number" min="1" step="1" value="${Number(e.total_slots)}" />
+            <button type="button" class="save-price-btn" data-action="save-slots" data-event-id="${e.id}">Save</button>
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted);text-align:right;margin-top:2px;">Update total slots</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderBundleBookings(events) {
+  const container = document.getElementById('bundle-bookings-list');
+  if (!container) return;
+
+  const bundles = (events || []).filter(e => e.category === 'Bundle');
+  if (!bundles.length) {
+    container.innerHTML = '<p class="table-empty">No bundle events found.</p>';
+    return;
+  }
+
+  container.innerHTML = bundles.map(e => {
+    const filled = e.total_slots - e.available_slots;
+    const pct    = Math.round((filled / e.total_slots) * 100);
+    const cls    = pct >= 100 ? 'full' : pct >= 80 ? 'urgent' : '';
+    const comps  = (e.bundle_components || []).map(c => esc(c.name)).join(' + ') || '—';
+
+    return `
+      <div class="event-overview-card">
+        <div>
+          <div class="ev-name">${esc(e.name)}</div>
+          <div class="ev-meta" style="color:#b45309;">Bundle: ${comps}</div>
+        </div>
+        <div>
+          <div class="ev-stat-val">${e.stats.paid_bookings}</div>
+          <div class="ev-stat-lbl">Paid</div>
+        </div>
+        <div>
+          <div class="ev-stat-val">${e.stats.pending_bookings}</div>
+          <div class="ev-stat-lbl">Pending</div>
+        </div>
+        <div>
+          <div class="ev-stat-val">${peso(e.stats.revenue)}</div>
+          <div class="ev-stat-lbl">Revenue</div>
+        </div>
+        <div>
+          <div class="progress-label">
+            <span>${filled} / ${e.total_slots} slots</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill ${cls}" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function saveEventPrice(eventId) {
+  const input = document.getElementById('price-' + eventId);
+  if (!input) return;
+  const price = Number(input.value);
+  if (!Number.isFinite(price) || price <= 0) {
+    showToast('Enter a valid positive price', 'error');
+    return;
+  }
+
+  try {
+    const resp = await apiPatch('/api/admin/events/' + eventId + '/price', { price });
+    if (!resp.success) {
+      showToast(resp.error || 'Unable to update price', 'error');
+      return;
+    }
+    showToast('Price updated successfully', 'success');
+
+    const statsData = await apiGet('/api/admin/stats');
+    if (statsData.success) {
+      renderStats(statsData.totals);
+      renderEventsOverview(statsData.events);
+      renderEventsEditor(statsData.events);
+      renderBundleBookings(statsData.events || []);
+    }
+  } catch {
+    showToast('Request failed', 'error');
+  }
+}
+
+async function saveEventSlots(eventId) {
+  const input = document.getElementById('slots-' + eventId);
+  if (!input) return;
+
+  const total_slots = parseInt(input.value, 10);
+  if (!Number.isFinite(total_slots) || total_slots < 1) {
+    showToast('Enter a valid total slots value', 'error');
+    return;
+  }
+
+  try {
+    const resp = await apiPatch('/api/admin/events/' + eventId + '/slots', { total_slots });
+    if (!resp.success) {
+      showToast(resp.error || 'Unable to update slots', 'error');
+      return;
+    }
+    showToast('Slots updated successfully', 'success');
+
+    const statsData = await apiGet('/api/admin/stats');
+    if (statsData.success) {
+      renderStats(statsData.totals);
+      renderEventsOverview(statsData.events);
+      renderEventsEditor(statsData.events);
+      renderBundleBookings(statsData.events || []);
+    }
+  } catch {
+    showToast('Request failed', 'error');
+  }
+}
+
+document.getElementById('events-detail-list').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-event-id][data-action]');
+  if (!btn) return;
+  const eventId = parseInt(btn.dataset.eventId, 10);
+  if (!Number.isFinite(eventId)) return;
+
+  if (btn.dataset.action === 'save-price') {
+    saveEventPrice(eventId);
+  } else if (btn.dataset.action === 'save-slots') {
+    saveEventSlots(eventId);
+  }
+});
+
+// ─────────────────────────────────────────────────────────
+//  Export CSV
+// ─────────────────────────────────────────────────────────
+document.getElementById('btn-export').addEventListener('click', () => {
+  if (!bookingsData.length) { showToast('Load bookings first', ''); return; }
+  const headers = ['Ref','Event','Date','Attendee','Email','Phone','Slots','Amount','Status','Booked At'];
+  const rows = bookingsData.map(b => [
+    b.booking_ref, b.event_name, b.event_date, b.attendee_name,
+    b.email, b.phone, b.slots, b.total_amount, b.payment_status,
+    b.created_at
+  ].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','));
+  const csv  = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = 'bcf-bookings-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+  showToast('CSV exported', 'success');
+});
+
+// ─────────────────────────────────────────────────────────
+//  Auto-login if session credentials exist
+// ─────────────────────────────────────────────────────────
+(async () => {
+  const saved = getCredentials();
+  if (saved) {
+    authHeader = saved;
+    try {
+      const data = await apiGet('/api/admin/stats');
+      if (data.success) { hideLogin(); initApp(data); }
+      else throw new Error();
+    } catch {
+      clearCredentials(); showLogin();
+    }
+  }
+})();
+</script>
+</body>
+</html>

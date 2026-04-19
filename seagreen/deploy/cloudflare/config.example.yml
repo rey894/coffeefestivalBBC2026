@@ -1,0 +1,11 @@
+# Cloudflare Tunnel config for Seagreen Project
+# Copy this file to ~/.cloudflared/config.yml and replace <TUNNEL-UUID>.
+
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/devconxbbc/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  # Route all paths on this hostname (including /register, /api, /assets)
+  - hostname: seagreen.bukidnon.biz
+    service: http://localhost:3000
+  - service: http_status:404
